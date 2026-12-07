@@ -1,19 +1,29 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.5star" name="5Star Kodi addons" version="6.4.0" provider-name="Luis Rodrigues">
-    <extension point="xbmc.addon.repository" name="5Star Kodi addons">
+<addon id="repository.5star" name="5Star Kodi addons" version="7.0.0" provider-name="Luis Rodrigues">
+	<extension point="xbmc.addon.repository" name="5Star Kodi addons">
 		<dir>
 			<info compressed="false">https://raw.githubusercontent.com/5-star/repository.5star/master/addons/addons.xml</info>
 			<checksum>https://raw.githubusercontent.com/5-star/repository.5star/master/addons/addons.xml.md5</checksum>
-			<datadir zip="true">https://github.com/5-star/repository.5star/raw/master/zips/</datadir>
+			<datadir zip="true">https://raw.githubusercontent.com/5-star/repository.5star/master/zips/</datadir>
+			<hashes>sha256</hashes>
 		</dir>
-    </extension> 
-    <extension point="xbmc.addon.metadata">
-		<summary>5Star Kodi addons</summary>
-		<description>5Star Kodi addons</description>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en_GB">5Star Kodi addons</summary>
+		<summary lang="pt_PT">Addons Kodi 5Star</summary>
+		<description lang="en_GB">Last Played, Star Movies, Clean Remove and AutoSRT.</description>
+		<description lang="pt_PT">Last Played (Últimos Vistos), Star Movies, Clean Remove e AutoSRT.</description>
 		<platform>all</platform>
+		<license>GPL-3.0-only</license>
+		<source>https://github.com/5-star/repository.5star</source>
+		<news>7.0.0
+- Much smaller download (the repository zip no longer includes every addon)
+- Addon icons shown when browsing the repository
+- Downloads verified with SHA-256
+		</news>
 		<assets>
 			<icon>icon.png</icon>
 			<fanart>fanart.jpg</fanart>
 		</assets>
-    </extension>
+	</extension>
 </addon>

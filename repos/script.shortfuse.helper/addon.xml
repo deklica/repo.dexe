@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="script.shortfuse.helper" name="Short Fuse Helper" version="1.0.4" provider-name="adamsbuilds, jurialmunkey">
+<requires>
+  <import addon="xbmc.python" version="3.0.0" />
+</requires>
+<extension point="xbmc.python.script" library="script.py" />
+<extension point="xbmc.service" library="service.py" start="login" />
+<extension point="xbmc.python.pluginsource" library="plugin.py">
+  <provides>video image</provides>
+</extension>
+<extension point="xbmc.addon.metadata">
+  <summary lang="en_GB">All-in-one helper for the Short Fuse skin</summary>
+  <description lang="en_GB">Single helper add-on for the Short Fuse skin. It combines adamsbuilds forks of jurialmunkey's script.skinvariables (2.2.9), the colour swatch list from script.texturemaker (0.2.11), and the script.module.jurialmunkey (0.2.35) and script.module.infotagger (0.1.0) libraries bundled inside, so the skin needs no other jurialmunkey add-ons. Its small service looks up online ratings (Rotten Tomatoes, Metacritic, IMDb, TMDb, Trakt, MDbList, Letterboxd, MyAnimeList, awards) for the focused item from MDbList / OMDb with your own API keys, and does not run at all unless a key is set (restart Kodi after adding one).</description>
+  <disclaimer lang="en_GB">For the Short Fuse skin</disclaimer>
+  <platform>all</platform>
+  <license>GPL-3.0-or-later</license>
+  <source>https://adamsbuilds.github.io/repo/</source>
+  <assets>
+    <icon>icon.png</icon>
+    <fanart>fanart.jpg</fanart>
+  </assets>
+</extension>
+</addon>

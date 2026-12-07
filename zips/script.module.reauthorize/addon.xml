@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.module.reauthorize" name="ReAuthorize" version="1.5.1" provider-name="Hermit Murman">
+<addon id="script.module.reauthorize" name="ReAuthorize" version="1.5.3" provider-name="Hermit Murman">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="script.module.requests" version="2.19.1" />
-        <import addon="script.module.reauthorize-core" version="1.4.0" />
+        <import addon="script.module.reauthorize-core" version="1.5.3" />
     </requires>
     <extension point="xbmc.service" library="lib/startup.py" start="startup" />
     <extension point="xbmc.python.script" library="lib/default.py">

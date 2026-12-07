@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.adel" name="Adel Repository" version="1.0.1" provider-name="Adel">
+    <extension point="xbmc.addon.repository" name="Adel Repository">
+        <dir minversion="19.0.0">
+            <info compressed="false">https://raw.githubusercontent.com/adel1406yahoo/plugin.video.localnzb/main/repo/zips/addons.xml</info>
+            <checksum>https://raw.githubusercontent.com/adel1406yahoo/plugin.video.localnzb/main/repo/zips/addons.xml.md5</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/adel1406yahoo/plugin.video.localnzb/main/repo/zips/</datadir>
+        </dir>
+    </extension>
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Official Kodi Repository by Adel</summary>
+        <summary lang="ar_SA">مستودع عادل الرسمي لإضافات كودي</summary>
+        <description lang="en_GB">Official Kodi add-on repository by Adel featuring Local NZB Streaming and automatic updates.</description>
+        <description lang="ar_SA">المستودع الرسمي لعادل لتحميل وتحديث إضافة Local NZB Streaming تلقائياً على كودي.</description>
+        <platform>all</platform>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

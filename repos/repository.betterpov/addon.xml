@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="repository.betterpov" version="1.0.1" name="BetterPOV Repository" provider-name="BetterPOV">
+	<extension point="xbmc.addon.repository" name="BetterPOV Repository">
+		<dir minversion="19.0.0">
+			<info compressed="false">https://antoniegeerts.github.io/betterpov/packages/addons.xml</info>
+			<checksum>https://antoniegeerts.github.io/betterpov/packages/addons.xml.md5</checksum>
+			<datadir zip="true">https://antoniegeerts.github.io/betterpov/</datadir>
+		</dir>
+	</extension>
+	<extension point="xbmc.addon.metadata">
+		<summary lang="en">BetterPOV repository</summary>
+		<description lang="en">Installs and updates BetterPOV.</description>
+		<assets><icon>repo_icon.png</icon></assets>
+	</extension>
+</addon>

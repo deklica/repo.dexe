@@ -218,7 +218,7 @@ plugin.video.GreenKlikPremium
 
 <addon id="plugin.video.cartoonio"
        name="Cartoonio"
-       version="1.0.64"
+       version="1.0.67"
        provider-name="Cartoonio">
 
   <requires>
@@ -449,7 +449,7 @@ plugin.video.GreenKlikPremium
 </addon>
 
 
-<addon id="plugin.video.gratisred" name="[COLOR red]Gratis Red[/COLOR]" version="2.1.6" provider-name="[COLOR red]The Red Wizard[/COLOR]">
+<addon id="plugin.video.gratisred" name="[COLOR red]Gratis Red[/COLOR]" version="2.2.0" provider-name="[COLOR red]The Red Wizard[/COLOR]">
     <requires>
         <import addon="script.gratisred.artwork" version="1.0.7"/>
         <import addon="script.module.kodi-six"/>
@@ -599,33 +599,33 @@ plugin.video.GreenKlikPremium
 </addon>
 
 
-<addon id="plugin.video.last_played" name="Last Played" version="6.4.1" provider-name="Luis Rodrigues">
+<addon id="plugin.video.last_played" name="Last Played" version="7.1.4" provider-name="Luis Rodrigues">
+	<requires>
+		<import addon="xbmc.python" version="3.0.1"/>
+	</requires>
 	<extension point="xbmc.python.pluginsource" library="addon.py">
 		<provides>video</provides>
 	</extension>
-	<extension point="xbmc.service" library="default.py" />
+	<extension point="xbmc.service" library="service.py"/>
 	<extension point="xbmc.addon.metadata">
+		<reuselanguageinvoker>true</reuselanguageinvoker>
 		<summary lang="en_GB">Last Played</summary>
-		<summary lang="en_US">Last Played</summary>
-		<summary lang="en_AU">Last Played</summary>
-		<summary lang="en_NZ">Last Played</summary>
-		<summary lang="pt_PT">Ultimos Vistos</summary>
-		<summary lang="pt_BR">Ultimos Vistos</summary>
-		<summary lang="sk_sk">Last Played (naposledy videné)</summary>
-		<description lang="en_GB">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_US">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_AU">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="en_NZ">List of the last movies, episodes and music played, including streaming sources from any addon</description>
-		<description lang="pt_PT">Ultimos filmes, episodios e musicas tocadas, incluindo fontes de streaming de qualquer addon</description>
-		<description lang="pt_BR">Ultimos filmes, episodios e musicas tocadas, incluindo fontes de streaming de qualquer addon</description>
+		<summary lang="pt_PT">Últimos Vistos</summary>
+		<summary lang="pt_BR">Últimos Vistos</summary>
+		<summary lang="sk_SK">Last Played (naposledy videné)</summary>
+		<summary lang="zh_CN">最后播放</summary>
+		<description lang="en_GB">List of the last movies, episodes and music played, including streaming sources from any addon. Resume where you stopped with a single click.</description>
+		<description lang="pt_PT">Últimos filmes, episódios e músicas reproduzidos, incluindo fontes de streaming de qualquer addon. Retome onde parou com um só clique.</description>
+		<description lang="pt_BR">Últimos filmes, episódios e músicas reproduzidos, incluindo fontes de streaming de qualquer addon. Continue de onde parou com um só clique.</description>
 		<description lang="sk_SK">Naposledy prehrávané filmy, seriály a hudba, vrátane streamov z ľubovoľného doplnku</description>
-		<disclaimer lang="en_GB"></disclaimer>
+		<description lang="zh_CN">最近播放的电影、剧集和音乐列表，包括来自任何插件的流媒体资源</description>
 		<platform>all</platform>
-		<license>GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007</license>
+		<license>GPL-3.0-only</license>
 		<source>https://github.com/5-star/plugin.video.last_played</source>
+		<news></news>
 		<assets>
 			<icon>icon.png</icon>
-		    <fanart>fanart.jpg</fanart>
+			<fanart>fanart.jpg</fanart>
 		</assets>
 	</extension>
 </addon>
@@ -691,7 +691,7 @@ plugin.video.GreenKlikPremium
 </addon>
 
 
-<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.2.2" provider-name="[COLOR red]The Red Wizard[/COLOR]">
+<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.2.9" provider-name="[COLOR red]The Red Wizard[/COLOR]">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil" version="1.1.7"/>
@@ -881,7 +881,7 @@ plugin.video.GreenKlikPremium
 </addon>
 
 
-<addon id="plugin.video.vidcore" name="Vidcore" version="1.1.22" provider-name="Enigma">
+<addon id="plugin.video.vidcore" name="Vidcore" version="1.1.26" provider-name="Enigma">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="inputstream.adaptive" version="1.0.0" optional="true" />
@@ -933,7 +933,7 @@ plugin.video.GreenKlikPremium
 </addon>
 
 
-<addon id="plugin.video.watchnixtoons2" name="WatchNixtoons2" version="0.14.24" provider-name="WNT2">
+<addon id="plugin.video.watchnixtoons2" name="WatchNixtoons2" version="0.14.25" provider-name="WNT2">
     <requires>
         <import addon="script.module.requests"/>
         <import addon="script.module.six"/>
@@ -2401,7 +2401,7 @@ In order to get the API Key:
 </addon>
 
 
-<addon id="script.elementum.burst" name="Elementum [COLOR FFFF6B00]Burst[/COLOR]" version="0.0.102" provider-name="elgatito">
+<addon id="script.elementum.burst" name="Elementum [COLOR FFFF6B00]Burst[/COLOR]" version="0.0.103" provider-name="elgatito">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="plugin.video.elementum" optional="true"/>
@@ -2814,7 +2814,7 @@ In order to get the API Key:
 </addon>
 
 
-<addon id="script.module.gearsscrapers" version="1.6.8" name="Gears Scrapers" provider-name="gearsscrapers">
+<addon id="script.module.gearsscrapers" version="1.7.5" name="Gears Scrapers" provider-name="gearsscrapers">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.requests" />
@@ -2969,11 +2969,11 @@ v0.5.9 (2022-03-22)
 </addon>
 
 
-<addon id="script.module.reauthorize" name="ReAuthorize" version="1.5.1" provider-name="Hermit Murman">
+<addon id="script.module.reauthorize" name="ReAuthorize" version="1.5.3" provider-name="Hermit Murman">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="script.module.requests" version="2.19.1" />
-        <import addon="script.module.reauthorize-core" version="1.5.1" />
+        <import addon="script.module.reauthorize-core" version="1.5.3" />
     </requires>
     <extension point="xbmc.service" library="lib/startup.py" start="startup" />
     <extension point="xbmc.python.script" library="lib/default.py">
@@ -2998,7 +2998,7 @@ v0.5.9 (2022-03-22)
 </addon>
 
 
-<addon id="script.module.reauthorize-core" name="ReAuthorize-Core" version="1.5.1" provider-name="Hermit Murman">
+<addon id="script.module.reauthorize-core" name="ReAuthorize-Core" version="1.5.3" provider-name="Hermit Murman">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
     </requires>
@@ -3986,7 +3986,7 @@ PVR Client for EON which allows you to watch live TV channels and listen to radi
 </addon>
 
 
-<addon id="script.cu.lrclyrics" name="CU LRC Lyrics" version="6.7.6.4" provider-name="Taxigps, ronie">
+<addon id="script.cu.lrclyrics" name="CU LRC Lyrics" version="6.7.7" provider-name="Taxigps, ronie">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
 		<import addon="script.module.beautifulsoup4" version="4.8.2+matrix.1"/>
@@ -4066,6 +4066,7 @@ PVR Client for EON which allows you to watch live TV channels and listen to radi
 		<source>https://gitlab.com/ronie/script.cu.lrclyrics/</source>
 		<assets>
 			<icon>icon.png</icon>
+			<fanart>fanart.jpg</fanart>
 		</assets>
 		<news>- support for internet radio stations must now be enabled through settings</news>
 	</extension>

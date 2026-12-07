@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.cartoonio"
        name="Cartoonio"
-       version="1.0.64"
+       version="1.0.67"
        provider-name="Cartoonio">
 
   <requires>
@@ -20,9 +20,28 @@
       <fanart>fanart.jpg</fanart>
     </assets>
     <summary lang="en_GB">Watch cartoons from multiple public sources</summary>
-    <description lang="en_GB">Cartoonio lets you browse and watch cartoons from multiple public sources, including MegaCartoons, TopCartoons, SuperCartoons, ToonTales, B98.TV, and FunnierMoments. Explore Latest Cartoons, All Cartoons A-Z, series, and searchable episodes with provider source selection, pagination, TMDB posters, metadata, artwork, and episode screenshots.</description>
+    <description lang="en_GB">Cartoonio lets you browse and watch cartoons from multiple public sources, including MegaCartoons, TopCartoons, SuperCartoons, ToonTales, B98.TV, FunnierMoments, and Cartoon Vault. Explore Latest Cartoons, All Cartoons A-Z, series, and searchable episodes with provider source selection, pagination, TMDB posters, metadata, artwork, and episode screenshots.</description>
     <disclaimer lang="en_GB">This addon scrapes publicly available content from MegaCartoons.net. Use at your own risk.</disclaimer>
     <news>
+      v1.0.67 - Cartoon Vault and source improvements
+      - Browse Cartoon Vault through A-Z, series and search, and select its Internet Archive streams for playback.
+      - Choose available sources while other providers continue loading.
+      - Improve episode matching for character prefixes and punctuation, and reject partial-title matches and conflicting release years.
+      - Include the Kodi 21 compatibility fix that restores alternate-provider sources, including Betty Boop on Cartoon Vault.
+
+      v1.0.66 - Restore sources on Kodi 21
+      - Fix provider hostname checks on Kodi's Python 3.8 runtime, restoring alternate sources including Cartoon Vault.
+
+
+      v1.0.65 - More sources and quicker source selection
+      - Add Cartoon Vault to A-Z, series, search, provider settings and playback sources, with Internet Archive MP4 resolution.
+      - Show playable sources as providers finish without waiting for slower websites.
+      - Preserve preferred-provider selection and allow cancellation while sources load.
+      - Share conservative episode matching across providers, handling character prefixes, punctuation and explicit release years.
+      - Reject partial-title matches on TopCartoons and try its direct episode page before searching.
+      - Keep Cartoon Vault streams seekable and include its provider cache in maintenance tools.
+
+
       v1.0.64 - A smoother Cartoonio
 
       Browsing and performance
