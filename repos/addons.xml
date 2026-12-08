@@ -139,14 +139,12 @@ repository.gujal
 repository.hermit
 repository.hooty
 repository.hub
-repository.iptvbalkan
 repository.ivueguide
 repository.jacktook
 repository.jamal2362
 repository.jellyfin.kodi
 repository.jewrepo
 repository.jsergio
-repository.kodi.expanded
 repository.kodi.media
 repository.kodi.yatse.tv
 repository.kodifitzwell
@@ -2602,31 +2600,6 @@ Various other small tweaks and refinements throughout.</news>
 	</extension>
 </addon>
 
-<addon id="repository.iptvbalkan" name="IPTV Balkan repozitorijum" version="1.0.1" provider-name="IPTV Balkan">
-	<extension point="xbmc.addon.repository" name="IPTV Balkan">
-		<dir>
-			<info compressed="false">https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml</info>
-			<checksum>https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml.md5</checksum>
-			<datadir zip="true">https://raw.githubusercontent.com/deklica/repo.dexe/master/repo/</datadir>
-		</dir>
-	</extension>
-	<extension point="xbmc.addon.metadata">
-		<summary lang="en_GB">Source for the IPTV Balkan add-on — next: Add-ons → Install from repository → IPTV Balkan</summary>
-		<description lang="en_GB">This is the SOURCE, not the add-on itself — which is why it has no screen to open.
-Install the add-on with: Add-ons → Install from repository → IPTV Balkan repository → Video add-ons → IPTV Balkan → Install.
-Every later version then arrives on its own.</description>
-		<summary lang="sr_RS">Izvor za dodatak IPTV Balkan — sledeci korak: Dodaci → Instaliraj iz repozitorijuma → IPTV Balkan</summary>
-		<description lang="sr_RS">Ovo je IZVOR, ne sam dodatak — zato se ne otvara i nema svoj ekran.
-Dodatak se instalira ovako: Dodaci → Instaliraj iz repozitorijuma → IPTV Balkan repozitorijum → Video dodaci → IPTV Balkan → Instaliraj.
-Posle toga sve nove verzije stizu same, bez ijednog zipa.</description>
-		<platform>all</platform>
-		<license>Proprietary</license>
-		<assets>
-			<icon>icon.png</icon>
-			</assets>
-	</extension>
-</addon>
-
 <addon id="repository.ivueguide" name="iVue2 TV Guide Repo" version="0.0.2" provider-name="iVue">
 	<extension point="xbmc.addon.repository" name="iVue2 TV Guide Add-ons Repository">
 		<dir>
@@ -2738,27 +2711,6 @@ Posle toga sve nove verzije stizu same, bez ijednog zipa.</description>
 		<platform>all</platform>
 		<assets>
 			<icon>icon.png</icon>
-		</assets>
-	</extension>
-</addon>
-
-<addon id="repository.kodi.expanded" name="Kodi Expanded Repository" version="1.0.0" provider-name="mr-evil1">
-	<extension point="xbmc.addon.repository" name="Kodi Expanded Repository">
-		<dir>
-			<info compressed="false">https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml</info>
-			<checksum>https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml.md5</checksum>
-			<datadir zip="true">https://raw.githubusercontent.com/deklica/repo.dexe/master/repo/</datadir>
-		</dir>
-	</extension>
-	<extension point="xbmc.addon.metadata">
-		<summary lang="de">Kodi Expanded Repository</summary>
-		<summary lang="en">Kodi Expanded Repository</summary>
-		<description lang="de">Repository von Kodi Expanded Addons.</description>
-		<description lang="en">Repository of Kodi Expanded Addons.</description>
-		<platform>all</platform>
-		<assets>
-			<icon>icon.png</icon>
-			<fanart>fanart.jpg</fanart>
 		</assets>
 	</extension>
 </addon>

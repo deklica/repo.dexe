@@ -3,6 +3,7 @@
 <!--  Repository Contents Index  =====================
  
 === Video ===
+plugin.video.balkanteka2
 plugin.video.blacklodge
  resource.images.blacklodge.artwork
  resource.images.whitelodge.artwork
@@ -161,6 +162,25 @@ plugin.video.BauBauVavoo - Broken
 -->
 
 <addons>
+
+<addon id="plugin.video.balkanteka2" name="[B][COLOR deepskyblue]BD[/COLOR][/B] [COLOR white][I]Balkanteka 2[/I][/COLOR]" version="3.0.1" provider-name="Dzon Dzoe">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+    <import addon="script.module.resolveurl" version="5.1.0"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="resources/lib/addon.py">
+    <provides>video</provides>
+  </extension>
+  <extension point="xbmc.service" library="resources/lib/service.py" start="startup"/>
+  <extension point="xbmc.addon.metadata">
+    <summary>Balkanteka 2 Video Addon</summary>
+    <description>Balkanteka 2 Video Addon (Naslednik Balkateka 1)</description>
+    <platform>all</platform>
+	<assets>
+    <icon>logo.png</icon>
+    </assets>
+  </extension>
+</addon>
 
 
 <addon id="plugin.video.blacklodge" name="Blacklodge" provider-name="bob" version="1.06.41">
