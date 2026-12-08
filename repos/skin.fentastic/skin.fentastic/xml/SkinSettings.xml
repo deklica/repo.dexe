@@ -1371,6 +1371,13 @@
 					<enable>false</enable>
 					<visible>!Skin.HasSetting(HomeNoSearchButton)</visible>
 				</control>
+				<control type="radiobutton" id="64750">
+					<label>Show search history in keyboard</label>
+					<include>DefaultSettingButton</include>
+					<onclick>Skin.ToggleSetting(HideKeyboardSearchHistory)</onclick>
+					<selected>!Skin.HasSetting(HideKeyboardSearchHistory)</selected>
+					<visible>!Skin.HasSetting(HomeNoSearchButton) + !Skin.HasSetting(NoSearchResultsWindow)</visible>
+				</control>
 				<!-- SEARCH HISTORY LIMIT -->
 				<control type="button" id="64713">
 					<label>Number of search history items to display</label>

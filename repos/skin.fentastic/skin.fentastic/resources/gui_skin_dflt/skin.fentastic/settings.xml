@@ -88,7 +88,6 @@
     <setting id="enable.maintenancetools" type="bool">true</setting>
     <setting id="enable.topbarcustommenu" type="bool">false</setting>
     <setting id="enable.topbarmypresets" type="bool">false</setting>
-    <setting id="fentastic.preset.switchiconon" type="bool">false</setting>
     <setting id="enable.addoninfopanel" type="bool">false</setting>
     <setting id="enable.addoncategorysideblade" type="bool">false</setting>
     <setting id="hidemainmenudivider" type="bool">false</setting>

@@ -7,6 +7,10 @@ Introduced a brand-new focused list-item style with 9 appearance options through
 Various other small tweaks and refinements throughout.
 
 [B][COLOR accent_color]Version $INFO[System.AddonVersion(skin.fentastic)] by Zaxxon709[/COLOR][/B]
+- Fix missing search history
+- Added search history directly to the search keyboard dialog for quicker access to previous searches
+
+[B][COLOR accent_color]Version 100.0.36[/COLOR][/B]
 - Added one-click preset switching from the top bar
 - Renamed Pre-configurations to Presets throughout the skin
 - Added backup, restore, import, and export support for Advanced Settings
