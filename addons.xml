@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 
-<!--  Addons  =========================================
-
+<!--  Repository Contents Index  =====================
+ 
 === Video ===
 plugin.video.blacklodge
  resource.images.blacklodge.artwork
@@ -30,7 +30,7 @@ plugin.video.torquelite
 plugin.video.vidcore
 plugin.video.vidscr
 plugin.video.watchnixtoons2
-plugin.video.youtube
+plugin.video.youtube (external)
 plugin.video.ytchannels
  script.module.youtube_channels
 
@@ -60,14 +60,14 @@ plugin.audio.radiouk
 plugin.audio.tunein2017
 plugin.audio.tuneinradio
 plugin.audio.ytmusic.exp
-
+ 
 === Image ===
 plugin.image.flickrexplorer
 
-=== Program and Services ===
+=== Programs ===
 plugin.program.autoenabler
 plugin.program.openwizard
-plugin.program.optiklean
+program.optiklean
 plugin.program.thumbcache.cleaner
 plugin.youtube2kodilibrary
 script.autoruns
@@ -78,6 +78,8 @@ script.extendedinfo
 script.ezmaintenanceplus
 script.fonts.installer
 script.kcleaner
+
+=== Modules and scrapers ===
 script.module.acctmgr
  script.module.acctvwr
 script.module.blackscrapers
@@ -92,6 +94,8 @@ script.module.reauthorize
  script.module.reauthorize-core
 script.module.viperscrapers
 script.module.youtube.dl
+
+=== Services and tools ===
 script.service.sponsorblock
 script.speedtester
 script.tubecast
@@ -109,36 +113,50 @@ skin.estuary.pkscout.mod (external)
 
 === Other ===
 plugin.program.moonlight-qt (linux)
-pvr.eon (linux, android, osx)
+pvr.eon (linux, android, osx, windows)
 script.cu.lrclyrics
 weather.gismeteo
 weather.openmeteo
 
-===
-
-=== External ===
-plugin.video.smr_link_tester
-script.module.resolveurl
-script.module.resolveurl.xxx
-resource.images.studios.white
-script.yatse.kodi
-script.module.orion
-
-service.subtitles.a4ksubtitles
-plugin.video.cumination
-plugin.video.umbrella
-plugin.video.pov (dradis, affenity, infinity)
-plugin.video.youtube
-
-=== Roooar ===
-plugin.video.themoviedb.helper
-script.module.jurialmunkey
-context.themoviedb.helper
-script.module.infotagger
-
 === GF ===
+plugin.video.BauBauKlik
 plugin.video.BauBauVavoo - Broken
-plugin.video.GreenKlikPremium
+
+=== External (loaded through repository.dexe from other repositories / not listed in this addons.xml) ===
+
+ [ ResolveURL Repository ]
+ plugin.video.smr_link_tester
+ script.module.resolveurl
+ script.module.resolveurl.xxx
+ 
+ [ Yatse Kodi Add-on repository ]
+ script.yatse.kodi
+ 
+ [ Orion Repository ]
+ script.module.orion
+ 
+ [ a4kSubtitles Repository ]
+ service.subtitles.a4ksubtitles
+ 
+ [ Dobbelina Repository ]
+ plugin.video.cumination
+ 
+ [ Umbrella Repository ]
+ plugin.video.umbrella
+ plugin.video.youtube
+ 
+ [ kodifitzwell repository ]
+ plugin.video.pov (dradis, affenity, infinity)
+ 
+ [ Jacktook Add-on Repository ]
+ plugin.video.elementum
+ plugin.video.jacktook
+ plugin.video.jacktorr
+ plugin.video.torrest
+ script.jacktook.burst
+ 
+ [ pkscout's Skin Modifications ]
+ skin.estuary.pkscout.mod
 
 -->
 
@@ -691,7 +709,7 @@ plugin.video.GreenKlikPremium
 </addon>
 
 
-<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.2.9" provider-name="[COLOR red]The Red Wizard[/COLOR]">
+<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.3.0" provider-name="[COLOR red]The Red Wizard[/COLOR]">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil" version="1.1.7"/>
