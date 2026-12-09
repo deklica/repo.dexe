@@ -729,7 +729,7 @@ plugin.video.BauBauVavoo - Broken
 </addon>
 
 
-<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.3.0" provider-name="[COLOR red]The Red Wizard[/COLOR]">
+<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.3.1" provider-name="[COLOR red]The Red Wizard[/COLOR]">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil" version="1.1.7"/>
@@ -2251,7 +2251,7 @@ In order to get the API Key:
 </addon>
 
 
-<addon id="program.optiklean" name="OptiKlean" provider-name="DigiTalking" version="2.3.1">
+<addon id="program.optiklean" name="OptiKlean" provider-name="DigiTalking" version="2.4.0">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
