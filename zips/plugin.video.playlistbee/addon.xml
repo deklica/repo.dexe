@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.playlistbee" name="[COLORorangered]Bee[/COLOR]" version="4.0.0" provider-name="dEXE / Nux007, Publish3r, Silhouette2022, Bee, 1X, Romy, AS">
+<addon id="plugin.video.playlistbee" name="[COLORorangered]Bee[/COLOR]" version="4.0.2" provider-name="dEXE / Nux007, Publish3r, Silhouette2022, Bee, 1X, Romy">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
 		<import addon="script.module.dateutil" version="2.8.2"/>
@@ -11,7 +11,7 @@
 	</extension>
 	<extension point="xbmc.addon.metadata">
 		<summary lang="en_GB">Playlist Bee</summary>
-		<description lang="en_GB">Manage and watch M3U/M3U8, PLX and Xtream Codes IPTV playlists with live EPG, favorites, watch history, search and virtual folders.[CR][CR]Nothing is guaranteed. Only a paid subscription comes with a guarantee. This addon is free.</description>
+		<description lang="en_GB">Manage and watch M3U/M3U8, PLX and Xtream Codes IPTV playlists with live EPG, favorites, watch history, search and virtual folders.[CR][CR]Nothing is guaranteed. Only a paid subscription comes with a guarantee. This addon is free.[CR][CR]Thanks to AS, who maintain the shared playlist collection. If you enjoy it, you can support their work: https://qrco.de/bh8AM6</description>
 		<description lang="de_DE">Verwalte und schau M3U/M3U8-, PLX- und Xtream-Codes-IPTV-Playlists mit Live-EPG, Favoriten, Wiedergabeverlauf, Suche und virtuellen Ordnern.[CR][CR]Nichts wird garantiert. Nur ein kostenpflichtiges Abonnement bietet eine Garantie. Dieses Add-on ist kostenlos.</description>
 		<description lang="es_ES">Gestiona y mira listas de reproducción IPTV M3U/M3U8, PLX y Xtream Codes con EPG en vivo, favoritos, historial de reproducción, búsqueda y carpetas virtuales.[CR][CR]Nada está garantizado. Solo una suscripción de pago viene con una garantía. Este addon es gratuito.</description>
 		<description lang="pt_PT">Gere e assiste listas de reprodução IPTV M3U/M3U8, PLX e Xtream Codes com EPG em direto, favoritos, histórico de reprodução, pesquisa e pastas virtuais.[CR][CR]Nada é garantido. Só uma subscrição paga vem com uma garantia. Este addon é gratuito.</description>
@@ -24,8 +24,17 @@
 		<language>en</language>
 		<platform>all</platform>
 		<license>GPL-3.0-or-later</license>
-		<news>[COLORorangered][B]v4.0.0[/B][/COLOR]
+		<news>[COLORorangered][B]v4.0.2[/B][/COLOR]
+- Improved loading and refreshing of shared playlist collections
 
+[COLORorangered][B]v4.0.1[/B][/COLOR]
+- Channels that play without sound on adaptive are now detected and restarted with FFmpeg automatically.
+- Adaptive streams that fail within the first seconds now fall back to FFmpeg automatically.
+- Fixed AES-encrypted HLS channels failing to start on Kodi 22 and newer.
+- Removed a deprecated adaptive property warning on Kodi 21 and newer.
+- Smaller fixes in shared playlist collections
+		
+[COLORorangered][B]v4.0.0[/B][/COLOR]
 [B]New features[/B]
 - Search: find channels, groups, series and playlists across all your lists from one place, with results grouped by type
 - Virtual folders: organize playlists into custom folders with your own names and icons
@@ -37,12 +46,10 @@
 - Series grouping: episodes are collected into their own folders instead of cluttering the channel list
 - Diagnostics: "Check sources &amp; playlists" tool validates all your sources and shows a clear OK/failure status for each
 - Breadcrumb headers: always see which list or section you are currently browsing
-
 [B]Playlists[/B]
 - Xtream Codes lists are set up automatically, including their EPG
 - Damaged playlists are repaired on the fly, so broken entries no longer cost you channels
 - Global logo source, plus an optional database that fills in logos for channels that have none
-
 [B]EPG improvements[/B]
 - Live program info with now/next details, duration, genres and artwork directly in channel listings
 - Smarter channel matching: country-aware detection greatly reduces wrong EPG data on multi-country lists
@@ -50,7 +57,6 @@
 - Global EPG source for lists that come without their own
 - Much faster EPG loading and rendering, most noticeable on large channel lists
 - EPG data is prepared in the background, so browsing stays smooth
-
 [B]Playback[/B]
 - Auto-reconnect: live streams cut off by the provider are restored automatically, without leaving the player
 - Faster channel start
@@ -58,7 +64,6 @@
 - Radio and audio-only streams are recognized and played correctly, with their own icon
 - Movies and series play reliably even when the file name does not match the actual video format
 - New "Play via FFmpeg (no adaptive)" context option as a manual fallback when a stream won't start normally
-
 [B]Fixes &amp; stability[/B]
 - Cache cleanup no longer leaves stale temporary files behind
 - Settings changes now apply immediately after closing the settings dialog
