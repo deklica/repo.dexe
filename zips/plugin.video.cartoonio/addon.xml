@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="plugin.video.cartoonio"
        name="Cartoonio"
-       version="1.0.67"
+       version="1.0.68"
        provider-name="Cartoonio">
 
   <requires>
@@ -20,98 +20,163 @@
       <fanart>fanart.jpg</fanart>
     </assets>
     <summary lang="en_GB">Watch cartoons from multiple public sources</summary>
-    <description lang="en_GB">Cartoonio lets you browse and watch cartoons from multiple public sources, including MegaCartoons, TopCartoons, SuperCartoons, ToonTales, B98.TV, FunnierMoments, and Cartoon Vault. Explore Latest Cartoons, All Cartoons A-Z, series, and searchable episodes with provider source selection, pagination, TMDB posters, metadata, artwork, and episode screenshots.</description>
+    <description lang="en_GB">Browse and search cartoon series and episodes, then choose a source to watch.</description>
     <disclaimer lang="en_GB">This addon scrapes publicly available content from MegaCartoons.net. Use at your own risk.</disclaimer>
     <news>
+      v1.0.68 - Cleaner browsing and better source matching
+
+      Browsing
+      - Use matched TMDB show titles and remove provider counts from names.
+      - Merge duplicate show rows and remove the Disney Club entry.
+      - Update MegaCartoons cards in Latest and A-Z. Keep site links out of Latest.
+      - Display episode titles separately from runtimes, numbers, and show names.
+      - Use consistent Next Page labels across browsing menus.
+
+      Shows and seasons
+      - Match MegaCartoons and FunnierMoments DuckTales to the 2017 series.
+      - Order matched episodes by TMDB season and number.
+      - Remove the extra all-episodes folder from season menus.
+      - Open Cartoon Vault shorts directly, including the original Felix the Cat.
+      - Keep unrelated matches like Bosko Buha out of show titles and artwork.
+
+      Sources and playback
+      - Keep matching provider links together in Series, Latest, A-Z, and Search.
+      - Show the selected episode's title and numbering in the source picker.
+      - Check known episode pages directly across enabled providers.
+      - Match Part I, Part 1, and (1) as the same part, including on B98.TV.
+      - Update FunnierMoments browsing and lookup for its current site layout.
+      - Restore MegaCartoons and FunnierMoments Search using their public indexes.
+      - Preserve complete FunnierMoments titles when a card contains nested text.
+      - Keep FunnierMoments show names so duplicate episodes like 459 merge.
+      - Let Kodi detect MP4 streams and avoid forcing the cache path seen in Stop hangs.
+      - Use Kodi's direct FFmpeg input for TopCartoons and B98.TV MP4 Stop stalls.
+      - Preserve seeking on sources that support it.
+
+      Interface
+      - Give the source picker a compact charcoal-and-lavender layout.
+      - Resize the picker to fit the source list and hide missing episode art.
+      - Give the changelog a slimmer release index and a wider reading pane.
+      - Use consistent bullets and a small dot for the installed version.
+      - Match Settings to the lavender theme and show all seven providers at once.
+      - Match all three cache-clear prompts to the lavender theme.
+      - Shorten the add-on description.
+
+      Maintenance
+      - Remove retired theme tooling and unused helpers and imports.
+
       v1.0.67 - Cartoon Vault and source improvements
-      - Browse Cartoon Vault through A-Z, series and search, and select its Internet Archive streams for playback.
+      - Browse Cartoon Vault in A-Z, Series, and Search.
+      - Play its Internet Archive streams.
       - Choose available sources while other providers continue loading.
-      - Improve episode matching for character prefixes and punctuation, and reject partial-title matches and conflicting release years.
-      - Include the Kodi 21 compatibility fix that restores alternate-provider sources, including Betty Boop on Cartoon Vault.
+      - Match character prefixes and punctuation in episode titles.
+      - Reject partial-title matches and conflicting release years.
+      - Restore alternate sources on Kodi 21, including Cartoon Vault's Betty Boop.
 
       v1.0.66 - Restore sources on Kodi 21
-      - Fix provider hostname checks on Kodi's Python 3.8 runtime, restoring alternate sources including Cartoon Vault.
+      - Fix provider hostname checks on Kodi's Python 3.8 runtime.
+      - Restore alternate sources, including Cartoon Vault.
 
 
       v1.0.65 - More sources and quicker source selection
-      - Add Cartoon Vault to A-Z, series, search, provider settings and playback sources, with Internet Archive MP4 resolution.
+      - Add Cartoon Vault to A-Z, Series, Search, and provider settings.
+      - Resolve Cartoon Vault playback to Internet Archive MP4 streams.
       - Show playable sources as providers finish without waiting for slower websites.
       - Preserve preferred-provider selection and allow cancellation while sources load.
-      - Share conservative episode matching across providers, handling character prefixes, punctuation and explicit release years.
-      - Reject partial-title matches on TopCartoons and try its direct episode page before searching.
-      - Keep Cartoon Vault streams seekable and include its provider cache in maintenance tools.
+      - Match character prefixes, punctuation, and release years across providers.
+      - Reject partial TopCartoons matches and try its direct episode page first.
+      - Keep Cartoon Vault streams seekable.
+      - Include Cartoon Vault in provider cache maintenance.
 
 
       v1.0.64 - A smoother Cartoonio
 
       Browsing and performance
       - Load listing metadata concurrently while preserving display order.
-      - Reuse merged episode catalogues for 15 minutes between season views; Refresh still fetches fresh listings.
+      - Reuse merged episode catalogues for 15 minutes between season views.
+      - Fetch fresh listings when you choose Refresh.
       - Use scraped artwork before making extra TMDB artwork requests.
-      - Load TMDB seasons concurrently and keep memory caches separate for each metadata language.
-      - Reuse complete TMDB episode-matching catalogues for 15 minutes between views, retry incomplete responses, and index season episodes for faster repeated metadata lookups.
+      - Load TMDB seasons concurrently and separate caches by metadata language.
+      - Reuse complete TMDB episode catalogues for 15 minutes.
+      - Retry incomplete TMDB responses and index episodes for faster lookups.
       - Recognise FunnierMoments series URLs for show-name and season matching.
-      - Fix alternate-provider category routing and pagination, and restore TMDB-assisted search with canonical title matching.
-      - Search additional episode providers concurrently and keep working results when a provider fails.
-      - Overlap primary search, provider catalogues, episode searches and TMDB title discovery; preserve other results if the primary website fails.
-      - Prepare search-result metadata concurrently while keeping display order, and skip redundant search metadata lookups when descriptions are off and artwork is already available.
+      - Fix category routing and pagination for alternate providers.
+      - Restore TMDB-assisted search with canonical title matching.
+      - Run provider searches, catalogue lookups, and TMDB title checks in parallel.
+      - Keep results when the primary site or another provider fails.
+      - Load search metadata in parallel while preserving display order.
+      - Skip extra metadata requests when descriptions are off and art is available.
 
       Listings preferences
-      - Add Alphabetical and Provider order sorting for Series and A-Z. Website results sort within each loaded page.
-      - Keep Latest newest first, Search ordered by relevance, and season episodes in episode order.
-      - Add Show episode descriptions; disabling it skips extra description requests in Latest and A-Z.
-      - Add optional provider names beside episode titles while preserving the original metadata and playback-matching titles.
-      - Apply configurable page sizes across Latest, A-Z, Search, Series and season episode lists.
+      - Add alphabetical and provider sorting to Series and A-Z, one page at a time.
+      - Sort Latest by date, Search by relevance, and seasons by episode number.
+      - Skip extra Latest and A-Z requests when episode descriptions are off.
+      - Show optional provider names while keeping metadata and match titles intact.
+      - Apply the page-size setting to Latest, A-Z, Search, Series, and episodes.
       - Add Refresh this listing to listing context menus.
 
       Settings and navigation
-      - Add a themed settings panel with Providers, Playback, Metadata and Listings sections.
-      - Stage changes until Apply; Cancel leaves saved values alone, and Reset section affects only the current section.
-      - Add rounded option and category boxes, Enabled/Disabled switches, changed-setting markers, pending-change totals and live provider counts.
-      - Match label size and vertical centring across focus states, and retain a subtle active-section marker while editing options.
-      - Keep unfocused labels readable and dim settings whose metadata dependency is disabled.
-      - Fix startup focus, sidebar/content/footer navigation, choice-list exits and Back navigation; remember the selected settings row.
+      - Add themed settings for Providers, Playback, Metadata, and Listings.
+      - Save on Apply and discard pending edits on Cancel.
+      - Limit Reset section to the open section.
+      - Add rounded panels, Enabled and Disabled switches, and edit markers.
+      - Show pending-change totals and live provider counts.
+      - Keep label sizes and alignment consistent as focus moves.
+      - Mark the active section while editing and keep unfocused labels readable.
+      - Dim settings that depend on disabled metadata.
+      - Fix focus on opening and navigation between sidebar, options, and footer.
+      - Fix choice-list exits and Back navigation. Remember the selected row.
       - Disable Apply when there are no changes and skip it during button navigation.
-      - Support individual provider switches, preferred-source playback, metadata language choices and contextual help.
+      - Add provider switches and preferred-source playback.
+      - Add metadata language choices and contextual help.
       - Mask personal API-key input and keep key values out of visible row properties.
-      - Normalise legacy boolean values, detect rejected saves and attempt to restore previous values after a failed save.
+      - Normalise legacy boolean settings and detect rejected saves.
+      - Try to restore previous values after a failed save.
       - Require TMDB metadata to be enabled before fetching episode screenshots.
 
       Source picker
-      - Correct short-list viewports so visible sources do not scroll out of view unnecessarily.
-      - Use rounded source cards, compact format badges and a unified source-count heading; remove numbered squares.
+      - Keep short source lists fully visible.
+      - Add rounded source cards and compact format badges.
+      - Show a single source count and remove numbered squares.
       - Preserve episode artwork, the episode title and the gold focus accent.
-      - Adapt format badges for multiple streams, and return to the selected provider with Sources or Back.
+      - Adapt format badges for multiple streams.
+      - Return to the selected provider with Sources or Back.
 
       Tools and cache
-      - Organise cache information and cleanup under Tools / Cache, with provider connection checks under Tools / Diagnostics.
-      - Keep the Changelog menu name and support the previous Misc route for compatibility.
+      - Put cache information and cleanup under Tools / Cache.
+      - Move provider connection checks to Tools / Diagnostics.
+      - Keep Changelog and support the older Misc route.
       - Add provider website connection checks and cache file/size information.
-      - Restyle the Clear Cache prompt with a cache-scope label, settings-preservation message and Cancel selected by default.
-      - Clear Cartoonio provider pages, merged listings, TMDB disk caches and relevant memory caches while preserving settings.
-      - Add cleanup progress, removed-file counts, already-empty feedback and accurate failure notifications.
-      - Continue cleanup when individual files cannot be removed, and fix empty-cache directory detection.
-      - Reject invalid or redirected cleanup paths, close cache files reliably and avoid creating cache folders on read misses.
-      - Avoid immediately refreshing and refilling a cleared cache; separate catalogue caches by provider selection and metadata language.
+      - Show what Clear Cache removes and confirm that it preserves settings.
+      - Select Cancel by default in the Clear Cache prompt.
+      - Clear provider pages, merged listings, and TMDB disk and memory caches.
+      - Show cleanup progress, removed file counts, and empty or failed results.
+      - Continue when one file fails to delete and detect empty directories.
+      - Reject invalid or redirected paths and close cache files reliably.
+      - Avoid creating cache folders on misses or refilling after cleanup.
+      - Separate catalogue caches by enabled providers and metadata language.
 
       Changelog and shared design
-      - Redesign the changelog with a persistent release sidebar and notes beside the selected version.
-      - Show complete release rows, soft-gold version numbers, an inline CURRENT badge and per-release change counts.
-      - Keep release titles separate from the notes and make Back return from reading to the release list.
-      - Reformat all older releases with short titles, section headings and bullet points while preserving their history.
-      - Standardise dialog buttons at 180 x 44 pixels, with rounded corners, consistent spacing and matching focus colours.
-      - Add nine matching orange-and-gold icons for Tools and its submenus, each 256 x 256 pixels and under 150 KB.
+      - Show release notes beside a persistent version list.
+      - Fit full release rows with gold versions, a Current badge, and change counts.
+      - Separate release titles from notes and use Back to return to the list.
+      - Reformat older notes with short titles, headings, and bullets.
+      - Standardise rounded 180 x 44 dialog buttons, spacing, and focus colours.
+      - Add nine gold-and-orange Tools icons at 256 x 256 and under 150 KB each.
 
       Code organisation
-      - Remove unused helper code and imports, stale compiled test files and obsolete development previews while retaining active regression tests and menu artwork.
-      - Centralise provider registration, catalogue/search jobs, playback probes, cache namespaces and series navigation URLs.
+      - Remove unused code, imports, compiled tests, and old previews.
+      - Keep active regression tests and menu artwork.
+      - Centralise provider registration, catalogue jobs, and search jobs.
+      - Centralise playback probes, cache namespaces, and series navigation URLs.
       - Separate catalogue views, playback and routing from the plugin entry point.
-      - Share dialog palette and button definitions, add a theme consistency checker and group regression tests by feature.
+      - Share dialog colours and buttons, and add a theme consistency checker.
+      - Group regression tests by feature.
 
       v1.0.63 - FunnierMoments joins Cartoonio
 
       Sources and browsing
-      - Add FunnierMoments to Latest, A-Z, Series, season episode menus, Search, and playback sources.
+      - Add FunnierMoments to Latest, A-Z, Series, season menus, and Search.
+      - Include FunnierMoments in playback sources.
       - Include provider settings, preferred-source selection, and cache tools.
 
       v1.0.61 - More reliable source selection
@@ -157,122 +222,6 @@
 
       Privacy
       - Remove API keys from TMDB error logs.
-
-      v1.0.55 - Complete series catalogues
-
-      Series and metadata
-      - Collect all TopCartoons episode pages before grouping seasons.
-      - Retry TMDB metadata after temporary request failures.
-      - Respect the episode-screenshot setting in season listings.
-
-      v1.0.54 - Better series identification
-
-      Browsing and metadata
-      - Stop breadcrumb links from identifying Home as an episode's series.
-      - Preserve alternate-provider routing for search folders.
-      - Skip invalid B98 series-category probes.
-
-      Settings
-      - Avoid typed-boolean errors with legacy string settings.
-
-      v1.0.53 - Clearer playback diagnostics
-
-      Playback diagnostics
-      - Log the episode, available and selected providers, media host, and stream type at normal log level.
-      - Track cancellations and playback handoff with a shared request ID.
-
-      Privacy
-      - Omit stream credentials, paths, query tokens, and headers from these diagnostic events.
-
-      v1.0.52 - More reliable browsing and playback
-
-      Browsing
-      - Fix folder-listing crashes, double-decoded URL parameters, and repeated pagination segments.
-      - Remove unrelated B98 entries from category views.
-      - Add More Items navigation for merged Latest and A-Z results in batches of 20.
-
-      Playback
-      - Complete Kodi playback callbacks when sources are unavailable or selection is cancelled.
-      - Handle streams without quality labels.
-
-      v1.0.51 - Fresh menu artwork and cache tools
-
-      Design
-      - Add matching cartoon artwork for Latest, A-Z, Series, and Tools, with each icon under 200 KB.
-
-      Cache tools
-      - Improve clearing of provider pages, catalogues, and TMDB disk and memory caches.
-      - Preserve settings and report success or failure accurately.
-
-      v1.0.50 - Correctly displayed titles
-
-      Browsing and metadata
-      - Decode HTML entities so apostrophes, quotes, and ampersands display correctly.
-
-      v1.0.49 - More direct series navigation
-
-      Menus and browsing
-      - Remove Search from the root menu.
-      - Improve exact-show routing into provider season and episode views.
-
-      v1.0.48 - Better search results and pagination
-
-      Search
-      - Improve TMDB-assisted search and prioritise exact matches.
-      - Support multi-page search results.
-
-      Browsing
-      - Show consistent item counts on pagination controls across catalogues.
-
-      v1.0.47 - Richer episode search results
-
-      Metadata and artwork
-      - Add TMDB posters, artwork, and metadata to episode search results.
-
-      v1.0.46 - B98 episodes in Search
-
-      Search
-      - Include matching playable B98.TV cartoons alongside results from existing providers.
-
-      v1.0.45 - B98.TV joins Cartoonio
-
-      Sources and browsing
-      - Add B98.TV as a playable source.
-      - Merge B98 cartoons into Latest and All Cartoons A-Z.
-      - Preserve matching playback sources from existing providers.
-
-      v1.0.44 - Richer A-Z listings
-
-      Browsing and metadata
-      - Add episode descriptions and metadata to All Cartoons A-Z.
-      - Use 20-item pages for A-Z and Latest.
-
-      Menus and playback
-      - Remove obsolete menu options and improve Kodi playback safety.
-
-      v1.0.43 - Cached pages and safer MP4 playback
-
-      Browsing
-      - Add cached catalogue pagination and respect the configured items per page.
-
-      Playback
-      - Harden direct MP4 playback across the remaining providers to reduce Stop and seek hangs.
-
-      v1.0.37 - One catalogue, multiple sources
-
-      Sources and browsing
-      - Unify MegaCartoons, TopCartoons, SuperCartoons, and ToonTales catalogues.
-      - Add cached parallel source checks, exact-title availability filtering, and direct playable streams.
-      - Correct pagination and season grouping.
-
-      Metadata and artwork
-      - Expand TMDB show, season, episode, poster, and alias matching.
-
-      v1.0.0 - Welcome to Cartoonio
-
-      Initial release
-      - Add full MegaCartoons.net browsing and playback integration.
-      - Include TMDB metadata.
     </news>
   </extension>
 

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<addon id="plugin.video.vidcore" name="Vidcore" version="1.1.29" provider-name="Enigma">
+<addon id="plugin.video.vidcore" name="Vidcore" version="1.1.33" provider-name="Enigma">
     <!-- Runtime dependencies -->
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
@@ -13,8 +13,8 @@
     <!-- Add-on identity, release notes and artwork -->
     <extension point="xbmc.addon.metadata">
         <summary lang="en">Standalone Vidcore movie and TV catalogue</summary>
-        <description lang="en">Vidcore by Enigma. Browse and search movies, TV shows and popular people with TMDB metadata and saved search history. Explore titles by streaming service using regional TMDB/JustWatch catalogues with automatic country detection. Choose verified playback sources, including Cinejoy and SRStop episode hosts, using blue Vidcore pickers with artwork, synopsis, air date, runtime and rating. Japanese-original titles are filtered from catalogue listings. Clear Vidcore caches from Tools and read the Changelog from the root menu.</description>
-        <news>Added Cineruv movie and episode sources with signed-link renewal. Centralized provider configuration and lazy adapter loading. Improved source names, scan cancellation and shared media checks, and fixed large Cineruv playlists in the playback relay.</news>
+        <description lang="en">Browse movies and TV shows, choose from verified playback sources, and track what you watch locally or with Simkl and PunchPlay.</description>
+        <news>Fixed image-only segment recovery for 2Embed, added verified 2Embed routes under HydraHD, and added expired-link recovery for Cinetaro and HydraHD VixSrc.</news>
         <disclaimer lang="en">This addon does not host any content.</disclaimer>
         <language>en</language>
         <platform>all</platform>
