@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="repository.kodi-xray" name="Kodi X-Ray Repository" version="1.0.1" provider-name="TheGed">
+  <extension point="xbmc.addon.repository" name="Kodi X-Ray Repository">
+    <dir>
+      <info compressed="false">https://theged.github.io/kodi-xray/addons.xml</info>
+      <checksum>https://theged.github.io/kodi-xray/addons.xml.md5</checksum>
+      <datadir zip="true">https://theged.github.io/kodi-xray/zips/</datadir>
+    </dir>
+  </extension>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Updates for Kodi X-Ray</summary>
+    <description lang="en_GB">Installs and updates Kodi X-Ray (who is on screen, for any video). Fork of Zewkin/kodi-xray, extended with Claude Code (Anthropic).</description>
+    <platform>all</platform>
+    <license>MIT</license>
+    <website>https://github.com/TheGed/kodi-xray</website>
+    <assets>
+      <icon>icon.png</icon>
+    </assets>
+  </extension>
+</addon>
