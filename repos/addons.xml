@@ -2813,7 +2813,7 @@ Various other small tweaks and refinements throughout.</news>
 	</extension>
 </addon>
 
-<addon id="repository.kus.allinone" name="K.U.S AllInOne Repository" version="3.8" provider-name="K.U.S Team">
+<addon id="repository.kus.allinone" name="K.U.S AllInOne Repository" version="3.9" provider-name="K.U.S Team">
 	<extension point="xbmc.addon.repository" name="K.U.S AllInOne Repository">
 		<dir>
 			<info compressed="false">https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml</info>
