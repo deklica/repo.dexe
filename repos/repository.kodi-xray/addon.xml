@@ -1,9 +1,29 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<addon id="repository.kodi-xray" name="Kodi X-Ray Repository" version="1.0.1" provider-name="TheGed">
+<?xml version='1.0' encoding='utf-8'?>
+<addon id="repository.kodi-xray" name="Kodi X-Ray Repository" version="1.0.3" provider-name="TheGed">
   <extension point="xbmc.addon.repository" name="Kodi X-Ray Repository">
-    <dir>
-      <info compressed="false">https://theged.github.io/kodi-xray/addons.xml</info>
-      <checksum>https://theged.github.io/kodi-xray/addons.xml.md5</checksum>
+    <dir maxversion="20.99.999">
+      <info compressed="false">https://theged.github.io/kodi-xray/other.xml</info>
+      <checksum>https://theged.github.io/kodi-xray/other.xml.md5</checksum>
+      <datadir zip="true">https://theged.github.io/kodi-xray/zips/</datadir>
+    </dir>
+    <dir minversion="21.0.0" maxversion="21.89.999">
+      <info compressed="false">https://theged.github.io/kodi-xray/omega.xml</info>
+      <checksum>https://theged.github.io/kodi-xray/omega.xml.md5</checksum>
+      <datadir zip="true">https://theged.github.io/kodi-xray/zips/</datadir>
+    </dir>
+    <dir minversion="21.90.0" maxversion="21.90.901">
+      <info compressed="false">https://theged.github.io/kodi-xray/other.xml</info>
+      <checksum>https://theged.github.io/kodi-xray/other.xml.md5</checksum>
+      <datadir zip="true">https://theged.github.io/kodi-xray/zips/</datadir>
+    </dir>
+    <dir minversion="21.90.902" maxversion="22.89.999">
+      <info compressed="false">https://theged.github.io/kodi-xray/piers.xml</info>
+      <checksum>https://theged.github.io/kodi-xray/piers.xml.md5</checksum>
+      <datadir zip="true">https://theged.github.io/kodi-xray/zips/</datadir>
+    </dir>
+    <dir minversion="22.90.0">
+      <info compressed="false">https://theged.github.io/kodi-xray/other.xml</info>
+      <checksum>https://theged.github.io/kodi-xray/other.xml.md5</checksum>
       <datadir zip="true">https://theged.github.io/kodi-xray/zips/</datadir>
     </dir>
   </extension>

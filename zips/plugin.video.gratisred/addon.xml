@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.gratisred" name="[COLOR red]Gratis Red[/COLOR]" version="2.2.1" provider-name="[COLOR red]The Red Wizard[/COLOR]">
+<addon id="plugin.video.gratisred" name="[COLOR red]Gratis Red[/COLOR]" version="2.2.2" provider-name="[COLOR red]The Red Wizard[/COLOR]">
     <requires>
         <import addon="script.gratisred.artwork" version="1.0.7"/>
         <import addon="script.module.kodi-six"/>
@@ -27,11 +27,16 @@
 		<forum>https://t.me/+X-lt1ZDii3I3YjA0</forum>
 		<website>https://redwizard.xyz/</website> 
 		<source>https://github.com/The-Red-Wizard/TheRedWizard</source>
-        <news>2026-12-18
-[B]- Summary of v2.2.1 (see Tools > Changelog for the detail):[/B]
- * WeTrakr: WeTrakr Library after Plan to Watch, on Movies and TV Shows
- * WeTrakr Lists Manager adds and removes the WeTrakr Library; My Library can import both lists into the Kodi library
- * Updated sources</news>
+        <news>2026-12-22
+[B]- Summary of v2.2.2 (see Tools > Changelog for the detail):[/B]
+ * MDBList playback scrobble uses v2, with pause, resume, and rewind
+ * Playback ticks at 80% for Gratis Red, Trakt, Simkl, MDBList, and WeTrakr
+ * A play stopped before 1% no longer stays in Trakt Continue Watching
+ * A later season of a combined Simkl show is searched as the series and as its own show
+ * An episode with no air date follows whether the show is still running
+ * A season is unaired when none of its episodes have aired
+ * Updated providers
+ * Enable Debugging writes gratisred.log</news>
         <assets>
             <icon>resources/images/icon.png</icon>
             <fanart>resources/images/fanart.jpg</fanart>

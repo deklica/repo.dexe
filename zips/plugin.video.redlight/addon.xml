@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.3.9" provider-name="[COLOR red]The Red Wizard[/COLOR]">
+<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.4.0" provider-name="[COLOR red]The Red Wizard[/COLOR]">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil" version="1.1.7"/>
@@ -14,8 +14,8 @@
         <reuselanguageinvoker>true</reuselanguageinvoker>
         <summary lang="en">[COLOR red]The Red Light[/COLOR]</summary>
         <description lang="en">* AllDebrid, Offcloud, Premiumize, Real Debrid and TorBox
-* AIOStreams
-* EasyNews, NZB Indexers and Local Folders
+* AIOStreams and Nebula
+* EasyNews, Local Folders and NZB Indexers
 * MDBList, PunchPlay, Simkl, TMDb Lists, Trakt and WeTrakr</description>
         <disclaimer lang="en">The author of this add-on does not host any content and has no affiliation with the content providers</disclaimer>
         <language>en</language>
