@@ -16,28 +16,30 @@
 				<param name="diffusetexture" value="masks/addons.png" />
 			</include>
 			<control type="panel" id="9000">
-				<include>ButtonMenuList_dialog</include>
+				<include content="ButtonMenuList_dialog">
+					<param name="panel_height" value="490" />
+				</include>
 				<content>
 					<item>
-						<label>Reload skin</label>
+						<label>$LOCALIZE[31740]</label>
 						<onclick>Dialog.Close(all)</onclick>
 						<onclick>ReloadSkin()</onclick>
 						<visible>!Skin.HasSetting(PowerMenuNoReloadSkin)</visible>
 					</item>
 					<item>
-						<label>Skin settings</label>
+						<label>$LOCALIZE[20077]</label>
 						<onclick>Dialog.Close(all)</onclick>
 						<onclick>ActivateWindow(SkinSettings.xml)</onclick>
 						<visible>!Skin.HasSetting(PowerMenuNoSettings)</visible>
 					</item>
 					<item>
-						<label>Toggle debugging</label>
+						<label>$LOCALIZE[31741]</label>
 						<onclick>Dialog.Close(all)</onclick>
 						<onclick>Skin.ToggleDebug()</onclick>
 						<visible>!Skin.HasSetting(PowerMenuNoDebugging)</visible>
 					</item>
 					<item>
-						<label>System information</label>
+						<label>$LOCALIZE[7]</label>
 						<onclick>Dialog.Close(all)</onclick>
 						<onclick>ActivateWindow(systeminfo)</onclick>
 						<visible>!Skin.HasSetting(PowerMenuNoSystemInfo)</visible>

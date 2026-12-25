@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 	<variable name="PVRStatusImageVar">
 		<value condition="ListItem.IsRecording">windows/pvr/record.png</value>
@@ -141,7 +141,7 @@
 		<value>$INFO[ListItem.Art(fanart)]</value>
 	</variable> -->
 	<variable name="FanartImageVar">
-		<value condition="ListItem.IsParentFolder">special://skin/extras/home-images/movie.jpg</value>
+		<value condition="ListItem.IsParentFolder">special://skin/extras/backgrounds/menus/movies.jpg</value>
 		<value>$INFO[ListItem.Art(fanart)]</value>
 	</variable>
 	<variable name="ListBoxInfoVar">
@@ -188,6 +188,16 @@
 	<variable name="RatingSettingLabel2Var">
 		<value condition="Skin.HasSetting(circle_rating)">$LOCALIZE[563]</value>
 		<value condition="Skin.HasSetting(circle_userrating)">$LOCALIZE[38018]</value>
+		<value>$LOCALIZE[16018]</value>
+	</variable>
+	<variable name="InfoPanelRatingsLabel">
+		<value condition="Skin.HasSetting(ratings.info.mdblist) + !Skin.HasSetting(ratings.info.standard)">$LOCALIZE[31627]</value>
+		<value condition="[Skin.HasSetting(ratings.info.standard) | [Skin.HasSetting(ConfluenceLookFeel) + !Skin.HasSetting(ratings.info.mdblist) + !Skin.HasSetting(ratings.info.none)]]">$LOCALIZE[563]</value>
+		<value>$LOCALIZE[16018]</value>
+	</variable>
+	<variable name="WidgetLabelRatingsLabel">
+		<value condition="Skin.HasSetting(ratings.widget.mdblist) + !Skin.HasSetting(ratings.widget.standard)">$LOCALIZE[31627]</value>
+		<value condition="Skin.HasSetting(ratings.widget.standard)">$LOCALIZE[563]</value>
 		<value>$LOCALIZE[16018]</value>
 	</variable>
 	<variable name="ProfileIdentificationLabel2Var">
@@ -256,7 +266,6 @@
 		<value condition="ListItem.Property(addon.isenabled) + String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24169])">icons/addonstatus/enabled-normal.png</value>
 		<value condition="ListItem.Property(addon.isenabled) + String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24170])">icons/addonstatus/enabled-deprecated.png</value>
 		<value condition="ListItem.Property(addon.isenabled) + String.IsEqual(ListItem.AddonLifecycleType,$LOCALIZE[24171])">icons/addonstatus/enabled-broken.png</value>
-		<value condition="!ListItem.IsParentFolder">OverlayUnwatched.png</value>
 	</variable>
 	<variable name="AddonsOriginVar">
 		<value condition="ListItem.Property(Addon.IsFromOfficialRepo) + ListItem.IsAutoUpdateable">icons/addonstatus/official.png</value>
@@ -371,7 +380,9 @@
 		<value condition="Control.HasFocus(70055)">$LOCALIZE[24013]</value>
 	</variable>
 	<variable name="SkinSettingsHelpTextVar">
+		<value condition="Container(9000).HasFocus(1) + Control.HasFocus(624)">$LOCALIZE[31878]</value>
 		<value condition="Container(9000).HasFocus(1)">$LOCALIZE[31130]</value>
+		<value condition="Container(9000).HasFocus(2) + Skin.HasSetting(ConfluenceLookFeel)">$LOCALIZE[31633]</value>
 		<value condition="Container(9000).HasFocus(2)">$LOCALIZE[31623]</value>
 		<value condition="Container(9000).HasFocus(3)">$LOCALIZE[31612]</value>
 		<value condition="Container(9000).HasFocus(4)">$LOCALIZE[31613]</value>
@@ -394,6 +405,24 @@
 		<value condition="Integer.IsGreater(Player.Volume,33)">dialogs/volume/volume2.png</value>
 		<value condition="player.passthrough">dialogs/volume/volume.png</value>
 		<value>dialogs/volume/volume1.png</value>
+	</variable>
+	<variable name="ListFocusStyleLabelVar">
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Text Only)">$LOCALIZE[31879]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Focus Indicator)">$LOCALIZE[31938]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Highlight)">$LOCALIZE[31939]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Rounded Highlight)">$LOCALIZE[31940]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Border Highlight)">$LOCALIZE[31941]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Rounded Border Highlight)">$LOCALIZE[31942]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Transparent Frame)">$LOCALIZE[31943]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Rounded Transparent Frame)">$LOCALIZE[31944]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Icon Color)">$LOCALIZE[31945]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Icon Accent Bar)">$LOCALIZE[31946]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Icon Highlight)">$LOCALIZE[31947]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Round Icon Highlight)">$LOCALIZE[31948]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Icon Border Highlight)">$LOCALIZE[31949]</value>
+		<value condition="String.IsEqual(Skin.String(ListFocusStyle),Round Icon Border Highlight)">$LOCALIZE[31950]</value>
+		<value condition="String.IsEmpty(Skin.String(ListFocusStyle))">$LOCALIZE[31879]</value>
+		<value>$INFO[Skin.String(ListFocusStyle)]</value>
 	</variable>
 	<variable name="ListSubLabelVar">
 		<value condition="ListItem.IsCollection"/>
@@ -513,7 +542,6 @@
 		<value condition="ListItem.IsRecording">windows/pvr/record.png</value>
 		<value condition="ListItem.IsResumable">overlays/watched/resume.png</value>
 		<value condition="!String.IsEmpty(ListItem.Overlay)">OverlayWatched.png</value>
-		<value condition="!ListItem.IsParentFolder">OverlayUnwatched.png</value>
 	</variable>
 	<variable name="ListPVRTimersIconVar">
 		<value condition="ListItem.IsRecording">windows/pvr/record.png</value>
@@ -524,9 +552,9 @@
 	<variable name="BreadcrumbsVideoVar">
 		<value condition="Container.Content(movies) | String.StartsWith(container.folderpath,library://video/movies/) | String.StartsWith(container.folderpath,videodb://movies)">$LOCALIZE[20342]</value>
 		<value condition="Container.Content(musicvideos) | String.StartsWith(container.folderpath,library://video/musicvideos/) | String.StartsWith(container.folderpath,videodb://musicvideos)">$LOCALIZE[20389]</value>
-		<value condition="Container.Content(tvshows) | String.StartsWith(container.folderpath,library://video/tvshows/) | String.StartsWith(container.folderpath,videodb://tvshows)">Shows</value>
-		<value condition="Container.Content(seasons)">Shows</value>
-		<value condition="Container.Content(episodes)">Shows</value>
+		<value condition="Container.Content(tvshows) | String.StartsWith(container.folderpath,library://video/tvshows/) | String.StartsWith(container.folderpath,videodb://tvshows)">$LOCALIZE[31880]</value>
+		<value condition="Container.Content(seasons)">$LOCALIZE[31880]</value>
+		<value condition="Container.Content(episodes)">$LOCALIZE[31880]</value>
 		<value>$LOCALIZE[3]</value>
 	</variable>
 	<variable name="BreadcrumbsPVRChannelsVar">
@@ -704,17 +732,41 @@
 		<value>[B]$LOCALIZE[1223][/B]</value>
 	</variable>
 	<!-- MY VARIABLES -->
-	<variable name="HomeCustomBackgroundImage">
-		<value condition="!String.IsEmpty(Skin.String(HomeCustomBackground))">$INFO[Skin.String(HomeCustomBackground)]</value>
+	<variable name="DefaultHomeBackgroundImage">
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">special://skin/extras/backgrounds/confluence.jpg</value>
+		<value condition="Skin.HasSetting(CinemaLookFeel)">special://skin/extras/backgrounds/various/background (12).jpg</value>
+		<value condition="Skin.HasSetting(EstuaryLookFeel)">special://skin/extras/backgrounds/estuary.jpg</value>
+		<value condition="Skin.HasSetting(FENtasticHybrid)">special://skin/extras/backgrounds/pattern3.png</value>
+		<value condition="Skin.HasSetting(ClassicFENtastic)">special://skin/extras/backgrounds/redblur.jpg</value>
 		<value>special://skin/extras/backgrounds/redblur.jpg</value>
 	</variable>
+	<variable name="HomeCustomBackgroundImage">
+		<value condition="String.IsEqual(Skin.String(HomeCustomBackground),None)"/>
+		<value condition="Skin.HasSetting(ConfluenceLookFeel) + String.IsEqual(Skin.String(HomeCustomBackground),special://skin/extras/backgrounds/confluence.webp)">special://skin/extras/backgrounds/confluence.jpg</value>
+		<value condition="!String.IsEmpty(Skin.String(HomeCustomBackground))">$INFO[Skin.String(HomeCustomBackground)]</value>
+		<value>$VAR[DefaultHomeBackgroundImage]</value>
+	</variable>
 	<variable name="CustomBackgroundImage">
+		<value condition="String.IsEqual(Skin.String(CustomBackground),None)"/>
 		<value condition="!String.IsEmpty(Skin.String(CustomBackground))">$INFO[Skin.String(CustomBackground)]</value>
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">special://skin/extras/backgrounds/confluence_settings.jpg</value>
 		<value>special://skin/extras/backgrounds/redblur.jpg</value>
 	</variable>
 	<variable name="CustomLogoImage">
-		<value condition="!String.IsEmpty(Skin.String(CustomLogo))">$INFO[Skin.String(CustomLogo)]</value>
-		<value>special://skin/extras/logos/redblur.jpg</value>
+		<value condition="String.IsEqual(Skin.String(CustomLogo),None)"/>
+		<value condition="!String.IsEmpty(Skin.String(CustomLogo)) + !String.IsEqual(Skin.String(CustomLogo),Default)">$INFO[Skin.String(CustomLogo)]</value>
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">special://skin/extras/logos/kodi_logo.png</value>
+		<value condition="!Skin.HasSetting(FENtasticHybrid) + !Skin.HasSetting(ClassicFENtastic) + !Skin.HasSetting(EstuaryLookFeel)">special://skin/extras/logos/fentastic.png</value>
+		<value/>
+	</variable>
+	<variable name="HomeLogoSettingLabel">
+		<value condition="!String.IsEmpty(Skin.String(CustomLogo)) + !String.IsEqual(Skin.String(CustomLogo),Default)">$INFO[Skin.String(CustomLogo)]</value>
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">special://skin/extras/logos/kodi_logo.png</value>
+		<value condition="Skin.HasSetting(FENtasticHybrid)">special://skin/media/logos/K-logo-1.png</value>
+		<value condition="Skin.HasSetting(ClassicFENtastic)">special://skin/media/logos/K-logo.png</value>
+		<value condition="Skin.HasSetting(EstuaryLookFeel) + String.IsEqual(Skin.String(CurrentSkinColor),Estuary)">special://xbmc/media/vendor_logo.png</value>
+		<value condition="Skin.HasSetting(EstuaryLookFeel)">special://skin/media/logos/K-logo.png</value>
+		<value>special://skin/extras/logos/fentastic.png</value>
 	</variable>
 	<variable name="ClearlogoVar">
 		<value condition="!String.IsEmpty(ListItem.Art(clearlogo))">$INFO[ListItem.Art(clearlogo)]</value>
@@ -729,12 +781,14 @@
 		<value>$VAR[HomeBackgroundBrightnessVar]</value>
 	</variable>
 	<variable name="BackgroundDiffuseBrightnessLabelVar">
+		<value condition="String.IsEqual(Skin.String(DefaultBackgroundDiffuseBrightness),Off)">$LOCALIZE[31881]</value>
 		<value condition="!String.IsEmpty(Skin.String(DefaultBackgroundDiffuseBrightness))">$INFO[Skin.String(DefaultBackgroundDiffuseBrightness)]</value>
-		<value>Off</value>
+		<value>$LOCALIZE[31881]</value>
 	</variable>
 	<variable name="HomeBackgroundDiffuseBrightnessLabelVar">
+		<value condition="String.IsEqual(Skin.String(DefaultHomeBackgroundDiffuseBrightness),Off)">$LOCALIZE[31881]</value>
 		<value condition="!String.IsEmpty(Skin.String(DefaultHomeBackgroundDiffuseBrightness))">$INFO[Skin.String(DefaultHomeBackgroundDiffuseBrightness)]</value>
-		<value>Off</value>
+		<value>$LOCALIZE[31881]</value>
 	</variable>
 	<variable name="BackgroundBrightnessVar">
 		<value condition="String.IsEqual(Skin.String(DefaultBackgroundBrightness),Highest)">E6FFFFFF</value>
@@ -766,6 +820,42 @@
 		<value condition="String.IsEqual(Skin.String(DefaultFanartBrightness),Lowest)">0DFFFFFF</value>
 		<value>66FFFFFF</value>
 	</variable>
+	<variable name="AnimatedThemeLabel">
+		<value condition="$EXP[AnimatedThemeRaindrops]">$LOCALIZE[31882]</value>
+		<value condition="$EXP[AnimatedThemeChristmas]">$LOCALIZE[31883]</value>
+		<value condition="$EXP[AnimatedThemeHalloween]">$LOCALIZE[31884]</value>
+		<value condition="$EXP[AnimatedThemeEaster]">$LOCALIZE[31885]</value>
+		<value condition="$EXP[AnimatedThemeValentine]">$LOCALIZE[31886]</value>
+		<value condition="$EXP[AnimatedThemeAutumn]">$LOCALIZE[31887]</value>
+		<value condition="$EXP[AnimatedThemeCelebration]">$LOCALIZE[31888]</value>
+		<value condition="$EXP[AnimatedThemeSpace]">$LOCALIZE[31889]</value>
+		<value condition="$EXP[AnimatedThemeParticles]">$LOCALIZE[31890]</value>
+		<value condition="$EXP[AnimatedThemeFireflies]">$LOCALIZE[31891]</value>
+		<value condition="$EXP[AnimatedThemeDigitalRain]">$LOCALIZE[31892]</value>
+		<value condition="$EXP[AnimatedThemeBubbles]">$LOCALIZE[31893]</value>
+		<value condition="$EXP[AnimatedThemeStPatricks]">$LOCALIZE[31894]</value>
+		<value condition="$EXP[AnimatedThemeSnowfall]">$LOCALIZE[31895]</value>
+		<value condition="$EXP[AnimatedThemeNewYear]">$LOCALIZE[31985]</value>
+		<value condition="$EXP[AnimatedThemeLunarNewYear]">$LOCALIZE[31986]</value>
+		<value condition="$EXP[AnimatedThemeSpring]">$LOCALIZE[31987]</value>
+		<value condition="$EXP[AnimatedThemeSummer]">$LOCALIZE[31988]</value>
+		<value condition="$EXP[AnimatedThemeCanadaDay]">$LOCALIZE[31989]</value>
+		<value condition="$EXP[AnimatedThemeIndependenceDay]">$LOCALIZE[31990]</value>
+		<value condition="$EXP[AnimatedThemeThanksgiving]">$LOCALIZE[31991]</value>
+		<value condition="$EXP[AnimatedThemeDiwali]">$LOCALIZE[31992]</value>
+		<value condition="$EXP[AnimatedThemeHanukkah]">$LOCALIZE[31993]</value>
+		<value condition="$EXP[AnimatedThemeNorthernLights]">$LOCALIZE[31994]</value>
+		<value condition="$EXP[AnimatedThemeEmbers]">$LOCALIZE[31995]</value>
+		<value condition="$EXP[AnimatedThemeMeteorShower]">$LOCALIZE[31996]</value>
+		<value condition="$EXP[AnimatedThemeNeonWaves]">$LOCALIZE[31997]</value>
+		<value>$LOCALIZE[16018]</value>
+	</variable>
+	<variable name="AnimatedThemeBrightnessLabel">
+		<value condition="String.IsEqual(Skin.String(DefaultRainDropBrightness),Low)">$LOCALIZE[31896]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultRainDropBrightness),High)">$LOCALIZE[31897]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultRainDropBrightness),Highest)">$LOCALIZE[31898]</value>
+		<value>$LOCALIZE[31899]</value>
+	</variable>
 	<variable name="RainDropBrightnessVar">
 		<value condition="String.IsEqual(Skin.String(DefaultRainDropBrightness),Highest)">E6FFFFFF</value>
 		<value condition="String.IsEqual(Skin.String(DefaultRainDropBrightness),High)">CCFFFFFF</value>
@@ -774,16 +864,16 @@
 		<value>99FFFFFF</value>
 	</variable>
 	<variable name="DefaultSearchWindowBehaviorVar">
-		<value condition="Skin.HasSetting(DefaultSearchWindowBehavior)">Open search window</value>
-		<value>Open keyboard</value>
+		<value condition="Skin.HasSetting(DefaultSearchWindowBehavior)">$LOCALIZE[31900]</value>
+		<value>$LOCALIZE[31901]</value>
 	</variable>
 	<variable name="OneClickCloseVar">
-		<value condition="Skin.HasSetting(OneClickClose)">Exit</value>
-		<value>Open shutdown menu</value>
+		<value condition="Skin.HasSetting(OneClickClose)">$LOCALIZE[13012]</value>
+		<value>$LOCALIZE[31902]</value>
 	</variable>
 	<variable name="LandscapeSwitchVar">
-		<value condition="Skin.HasSetting(UseLandscape)">Landscape</value>
-		<value condition="!Skin.HasSetting(UseLandscape)">Clearlogo</value>
+		<value condition="Skin.HasSetting(UseLandscape)">$LOCALIZE[31903]</value>
+		<value condition="!Skin.HasSetting(UseLandscape)">$LOCALIZE[31904]</value>
 	</variable>
 	<variable name="CurrentSearchProviderVar">
 		<value condition="String.IsEqual(Skin.String(current_search_provider),0)">TMDb Helper</value>
@@ -799,229 +889,138 @@
 		<!-- FROM PROVIDER 0 (TMDb Helper) -->
 		<!-- ===================================================== -->
 		<!-- 0 → Fen Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),0)
-					  + System.HasAddon(plugin.video.fenlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),0)        + System.HasAddon(plugin.video.fenlight)">
 		Skin.SetString(current_search_provider,1)
 	</value>
 		<!-- 0 → Umbrella -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),0)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + System.HasAddon(plugin.video.umbrella)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),0)        + !System.HasAddon(plugin.video.fenlight)        + System.HasAddon(plugin.video.umbrella)">
 		Skin.SetString(current_search_provider,2)
 	</value>
 		<!-- 0 → POV -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),0)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + System.HasAddon(plugin.video.pov)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),0)        + !System.HasAddon(plugin.video.fenlight)        + !System.HasAddon(plugin.video.umbrella)        + System.HasAddon(plugin.video.pov)">
 		Skin.SetString(current_search_provider,3)
 	</value>
 		<!-- 0 → The Gears -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),0)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + !System.HasAddon(plugin.video.pov)
-					  + System.HasAddon(plugin.video.gears)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),0)        + !System.HasAddon(plugin.video.fenlight)        + !System.HasAddon(plugin.video.umbrella)        + !System.HasAddon(plugin.video.pov)        + System.HasAddon(plugin.video.gears)">
 		Skin.SetString(current_search_provider,4)
 	</value>
 		<!-- 0 → Red Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),0)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + !System.HasAddon(plugin.video.pov)
-					  + !System.HasAddon(plugin.video.gears)
-					  + System.HasAddon(plugin.video.redlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),0)        + !System.HasAddon(plugin.video.fenlight)        + !System.HasAddon(plugin.video.umbrella)        + !System.HasAddon(plugin.video.pov)        + !System.HasAddon(plugin.video.gears)        + System.HasAddon(plugin.video.redlight)">
 		Skin.SetString(current_search_provider,5)
 	</value>
 		<!-- ===================================================== -->
 		<!-- FROM PROVIDER 1 (Fen Light) -->
 		<!-- ===================================================== -->
 		<!-- 1 → Umbrella -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),1)
-					  + System.HasAddon(plugin.video.umbrella)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),1)        + System.HasAddon(plugin.video.umbrella)">
 		Skin.SetString(current_search_provider,2)
 	</value>
 		<!-- 1 → POV -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),1)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + System.HasAddon(plugin.video.pov)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),1)        + !System.HasAddon(plugin.video.umbrella)        + System.HasAddon(plugin.video.pov)">
 		Skin.SetString(current_search_provider,3)
 	</value>
 		<!-- 1 → The Gears -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),1)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + !System.HasAddon(plugin.video.pov)
-					  + System.HasAddon(plugin.video.gears)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),1)        + !System.HasAddon(plugin.video.umbrella)        + !System.HasAddon(plugin.video.pov)        + System.HasAddon(plugin.video.gears)">
 		Skin.SetString(current_search_provider,4)
 	</value>
 		<!-- 1 → Red Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),1)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + !System.HasAddon(plugin.video.pov)
-					  + !System.HasAddon(plugin.video.gears)
-					  + System.HasAddon(plugin.video.redlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),1)        + !System.HasAddon(plugin.video.umbrella)        + !System.HasAddon(plugin.video.pov)        + !System.HasAddon(plugin.video.gears)        + System.HasAddon(plugin.video.redlight)">
 		Skin.SetString(current_search_provider,5)
 	</value>
 		<!-- 1 → TMDb -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),1)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + !System.HasAddon(plugin.video.pov)
-					  + !System.HasAddon(plugin.video.gears)
-					  + !System.HasAddon(plugin.video.redlight)
-				          + System.HasAddon(plugin.video.themoviedb.helper)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),1)        + !System.HasAddon(plugin.video.umbrella)        + !System.HasAddon(plugin.video.pov)        + !System.HasAddon(plugin.video.gears)        + !System.HasAddon(plugin.video.redlight)               + System.HasAddon(plugin.video.themoviedb.helper)">
 		Skin.SetString(current_search_provider,0)
 	</value>
 		<!-- ===================================================== -->
 		<!-- FROM PROVIDER 2 (Umbrella) -->
 		<!-- ===================================================== -->
 		<!-- 2 → POV -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),2)
-					  + System.HasAddon(plugin.video.pov)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),2)        + System.HasAddon(plugin.video.pov)">
 		Skin.SetString(current_search_provider,3)
 	</value>
 		<!-- 2 → The Gears -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),2)
-					  + !System.HasAddon(plugin.video.pov)
-					  + System.HasAddon(plugin.video.gears)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),2)        + !System.HasAddon(plugin.video.pov)        + System.HasAddon(plugin.video.gears)">
 		Skin.SetString(current_search_provider,4)
 	</value>
 		<!-- 2 → Red Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),2)
-					  + !System.HasAddon(plugin.video.pov)
-					  + !System.HasAddon(plugin.video.gears)
-					  + System.HasAddon(plugin.video.redlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),2)        + !System.HasAddon(plugin.video.pov)        + !System.HasAddon(plugin.video.gears)        + System.HasAddon(plugin.video.redlight)">
 		Skin.SetString(current_search_provider,5)
 	</value>
 		<!-- 2 → TMDb -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),2)
-					  + !System.HasAddon(plugin.video.pov)
-					  + !System.HasAddon(plugin.video.gears)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + System.HasAddon(plugin.video.themoviedb.helper)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),2)        + !System.HasAddon(plugin.video.pov)        + !System.HasAddon(plugin.video.gears)        + !System.HasAddon(plugin.video.redlight)        + System.HasAddon(plugin.video.themoviedb.helper)">
 		Skin.SetString(current_search_provider,0)
 	</value>
 		<!-- 2 → Fen Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),2)
-					  + !System.HasAddon(plugin.video.pov)
-					  + !System.HasAddon(plugin.video.gears)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + System.HasAddon(plugin.video.fenlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),2)        + !System.HasAddon(plugin.video.pov)        + !System.HasAddon(plugin.video.gears)        + !System.HasAddon(plugin.video.redlight)        + !System.HasAddon(plugin.video.themoviedb.helper)        + System.HasAddon(plugin.video.fenlight)">
 		Skin.SetString(current_search_provider,1)
 	</value>
 		<!-- ===================================================== -->
 		<!-- FROM PROVIDER 3 (POV) -->
 		<!-- ===================================================== -->
 		<!-- 3 → The Gears -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),3)
-					  + System.HasAddon(plugin.video.gears)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),3)        + System.HasAddon(plugin.video.gears)">
 		Skin.SetString(current_search_provider,4)
 	</value>
 		<!-- 3 → Red Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),3)
-					  + !System.HasAddon(plugin.video.gears)
-					  + System.HasAddon(plugin.video.redlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),3)        + !System.HasAddon(plugin.video.gears)        + System.HasAddon(plugin.video.redlight)">
 		Skin.SetString(current_search_provider,5)
 	</value>
 		<!-- 3 → TMDb -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),3)
-					  + !System.HasAddon(plugin.video.gears)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + System.HasAddon(plugin.video.themoviedb.helper)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),3)        + !System.HasAddon(plugin.video.gears)        + !System.HasAddon(plugin.video.redlight)        + System.HasAddon(plugin.video.themoviedb.helper)">
 		Skin.SetString(current_search_provider,0)
 	</value>
 		<!-- 3 → Fen Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),3)
-					  + !System.HasAddon(plugin.video.gears)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + System.HasAddon(plugin.video.fenlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),3)        + !System.HasAddon(plugin.video.gears)        + !System.HasAddon(plugin.video.redlight)        + !System.HasAddon(plugin.video.themoviedb.helper)        + System.HasAddon(plugin.video.fenlight)">
 		Skin.SetString(current_search_provider,1)
 	</value>
 		<!-- 3 → Umbrella -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),3)
-					  + !System.HasAddon(plugin.video.gears)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + System.HasAddon(plugin.video.umbrella)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),3)        + !System.HasAddon(plugin.video.gears)        + !System.HasAddon(plugin.video.redlight)        + !System.HasAddon(plugin.video.themoviedb.helper)        + !System.HasAddon(plugin.video.fenlight)        + System.HasAddon(plugin.video.umbrella)">
 		Skin.SetString(current_search_provider,2)
 	</value>
 		<!-- ===================================================== -->
 		<!-- FROM PROVIDER 4 (The Gears) -->
 		<!-- ===================================================== -->
 		<!-- 4 → Red Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),4)
-					  + System.HasAddon(plugin.video.redlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),4)        + System.HasAddon(plugin.video.redlight)">
 		Skin.SetString(current_search_provider,5)
 	</value>
 		<!-- 4 → TMDb -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),4)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + System.HasAddon(plugin.video.themoviedb.helper)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),4)        + !System.HasAddon(plugin.video.redlight)        + System.HasAddon(plugin.video.themoviedb.helper)">
 		Skin.SetString(current_search_provider,0)
 	</value>
 		<!-- 4 → Fen Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),4)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + System.HasAddon(plugin.video.fenlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),4)        + !System.HasAddon(plugin.video.redlight)        + !System.HasAddon(plugin.video.themoviedb.helper)        + System.HasAddon(plugin.video.fenlight)">
 		Skin.SetString(current_search_provider,1)
 	</value>
 		<!-- 4 → Umbrella -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),4)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + System.HasAddon(plugin.video.umbrella)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),4)        + !System.HasAddon(plugin.video.redlight)        + !System.HasAddon(plugin.video.themoviedb.helper)        + !System.HasAddon(plugin.video.fenlight)        + System.HasAddon(plugin.video.umbrella)">
 		Skin.SetString(current_search_provider,2)
 	</value>
 		<!-- 4 → POV -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),4)
-					  + !System.HasAddon(plugin.video.redlight)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + System.HasAddon(plugin.video.pov)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),4)        + !System.HasAddon(plugin.video.redlight)        + !System.HasAddon(plugin.video.themoviedb.helper)        + !System.HasAddon(plugin.video.fenlight)        + !System.HasAddon(plugin.video.umbrella)        + System.HasAddon(plugin.video.pov)">
 		Skin.SetString(current_search_provider,3)
 	</value>
 		<!-- ===================================================== -->
 		<!-- FROM PROVIDER 5 (Red Light) -->
 		<!-- ===================================================== -->
 		<!-- 5 → TMDb -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),5)
-					  + System.HasAddon(plugin.video.themoviedb.helper)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),5)        + System.HasAddon(plugin.video.themoviedb.helper)">
 		Skin.SetString(current_search_provider,0)
 	</value>
 		<!-- 5 → Fen Light -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),5)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + System.HasAddon(plugin.video.fenlight)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),5)        + !System.HasAddon(plugin.video.themoviedb.helper)        + System.HasAddon(plugin.video.fenlight)">
 		Skin.SetString(current_search_provider,1)
 	</value>
 		<!-- 5 → Umbrella -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),5)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + System.HasAddon(plugin.video.umbrella)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),5)        + !System.HasAddon(plugin.video.themoviedb.helper)        + !System.HasAddon(plugin.video.fenlight)        + System.HasAddon(plugin.video.umbrella)">
 		Skin.SetString(current_search_provider,2)
 	</value>
 		<!-- 5 → POV -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),5)
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + System.HasAddon(plugin.video.pov)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),5)        + !System.HasAddon(plugin.video.themoviedb.helper)        + !System.HasAddon(plugin.video.fenlight)        + !System.HasAddon(plugin.video.umbrella)        + System.HasAddon(plugin.video.pov)">
 		Skin.SetString(current_search_provider,3)
 	</value>
 		<!-- 5 → The Gears -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),5)
-
-					  + !System.HasAddon(plugin.video.themoviedb.helper)
-					  + !System.HasAddon(plugin.video.fenlight)
-					  + !System.HasAddon(plugin.video.umbrella)
-					  + !System.HasAddon(plugin.video.pov)
-					  + System.HasAddon(plugin.video.gears)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),5)         + !System.HasAddon(plugin.video.themoviedb.helper)        + !System.HasAddon(plugin.video.fenlight)        + !System.HasAddon(plugin.video.umbrella)        + !System.HasAddon(plugin.video.pov)        + System.HasAddon(plugin.video.gears)">
 		Skin.SetString(current_search_provider,4)
 	</value>
 		<!-- ===================================================== -->
@@ -1056,32 +1055,27 @@
 	<!-- SKIN SETTINGS SERACH MODES-->
 	<!-- ===================================================== -->
 	<variable name="SearchBehaviorLabelVar">
-		<value condition="String.IsEqual(Skin.String(SearchBehavior),0)">Open Search Dialog</value>
-		<value condition="String.IsEqual(Skin.String(SearchBehavior),1)">Open Keyboard</value>
-		<value condition="String.IsEqual(Skin.String(SearchBehavior),2)">Open Search Window</value>
-		<value>Open Keyboard</value>
+		<value condition="String.IsEqual(Skin.String(SearchBehavior),0)">$LOCALIZE[31905]</value>
+		<value condition="String.IsEqual(Skin.String(SearchBehavior),1)">$LOCALIZE[31906]</value>
+		<value condition="String.IsEqual(Skin.String(SearchBehavior),2)">$LOCALIZE[31907]</value>
+		<value>$LOCALIZE[31906]</value>
 	</variable>
 	<variable name="SearchBehaviorToggleVar">
 		<!-- TMDb Helper: 0 ↔ 1 only -->
-		<value condition="String.IsEqual(Skin.String(current_search_provider),0)
-                      + String.IsEqual(Skin.String(SearchBehavior),0)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),0)                       + String.IsEqual(Skin.String(SearchBehavior),0)">
         Skin.SetString(SearchBehavior,1)
     </value>
-		<value condition="String.IsEqual(Skin.String(current_search_provider),0)
-                      + String.IsEqual(Skin.String(SearchBehavior),1)">
+		<value condition="String.IsEqual(Skin.String(current_search_provider),0)                       + String.IsEqual(Skin.String(SearchBehavior),1)">
         Skin.SetString(SearchBehavior,0)
     </value>
 		<!-- Other providers: 0 → 1 → 2 → 0 -->
-		<value condition="!String.IsEqual(Skin.String(current_search_provider),0)
-                      + String.IsEqual(Skin.String(SearchBehavior),0)">
+		<value condition="!String.IsEqual(Skin.String(current_search_provider),0)                       + String.IsEqual(Skin.String(SearchBehavior),0)">
         Skin.SetString(SearchBehavior,1)
     </value>
-		<value condition="!String.IsEqual(Skin.String(current_search_provider),0)
-                      + String.IsEqual(Skin.String(SearchBehavior),1)">
+		<value condition="!String.IsEqual(Skin.String(current_search_provider),0)                       + String.IsEqual(Skin.String(SearchBehavior),1)">
         Skin.SetString(SearchBehavior,2)
     </value>
-		<value condition="!String.IsEqual(Skin.String(current_search_provider),0)
-                      + String.IsEqual(Skin.String(SearchBehavior),2)">
+		<value condition="!String.IsEqual(Skin.String(current_search_provider),0)                       + String.IsEqual(Skin.String(SearchBehavior),2)">
         Skin.SetString(SearchBehavior,0)
     </value>
 	</variable>
@@ -1095,47 +1089,47 @@
 		<value>ActivateWindow(10025,plugin://plugin.video.themoviedb.helper/?info=trakt_searchlists&amp;tmdb_type=both,return)</value>
 	</variable>
 	<variable name="KeywordMoviesLabelVar">
-		<value condition="String.IsEqual(Skin.String(current_search_provider),1) | String.IsEqual(Skin.String(current_search_provider),3) | String.IsEqual(Skin.String(current_search_provider),4) | String.IsEqual(Skin.String(current_search_provider),5)">TMDb Keywords (Movies)</value>
+		<value condition="String.IsEqual(Skin.String(current_search_provider),1) | String.IsEqual(Skin.String(current_search_provider),3) | String.IsEqual(Skin.String(current_search_provider),4) | String.IsEqual(Skin.String(current_search_provider),5)">$LOCALIZE[31908]</value>
 	</variable>
 	<variable name="KeywordTVShowsLabelVar">
-		<value condition="String.IsEqual(Skin.String(current_search_provider),1) | String.IsEqual(Skin.String(current_search_provider),3) | String.IsEqual(Skin.String(current_search_provider),4) | String.IsEqual(Skin.String(current_search_provider),5)">TMDb Keywords (TV Shows)</value>
+		<value condition="String.IsEqual(Skin.String(current_search_provider),1) | String.IsEqual(Skin.String(current_search_provider),3) | String.IsEqual(Skin.String(current_search_provider),4) | String.IsEqual(Skin.String(current_search_provider),5)">$LOCALIZE[31909]</value>
 	</variable>
 	<!-- RATINGS INFOPANEL VARIABLES -->
 	<!-- Released -->
 	<variable name="RI_Year">
 		<value condition="!String.IsEmpty(ListItem.Year) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year]</value>
-		<value condition="!String.IsEmpty(ListItem.Year) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year,[B]Released: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Year) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year,[B]$LOCALIZE[31759]: [/B]][CR]</value>
 	</variable>
 	<!-- Aired -->
 	<variable name="RI_Aired">
 		<value condition="!String.IsEmpty(ListItem.Premiered) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered]</value>
-		<value condition="!String.IsEmpty(ListItem.Premiered) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered,[B]Aired: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Premiered) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered,[B]$LOCALIZE[31937]: [/B]][CR]</value>
 	</variable>
 	<!-- MPAA Rating -->
 	<variable name="RI_Year_Season">
 		<value condition="!String.IsEmpty(ListItem.Year) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year]</value>
 		<value condition="!String.IsEmpty(ListItem.Premiered) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered]</value>
-		<value condition="!String.IsEmpty(ListItem.Year) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year,[B]Released: [/B]][CR]</value>
-		<value condition="!String.IsEmpty(ListItem.Premiered) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered,[B]Aired: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Year) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year,[B]$LOCALIZE[31759]: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Premiered) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered,[B]$LOCALIZE[31937]: [/B]][CR]</value>
 	</variable>
 	<variable name="RI_Mpaa_Season">
 		<value condition="!String.IsEmpty(ListItem.Mpaa) + [!String.IsEmpty(ListItem.Year) | !String.IsEmpty(ListItem.Premiered)] + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B] • [/B]]</value>
 		<value condition="!String.IsEmpty(ListItem.Mpaa) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa]</value>
-		<value condition="!String.IsEmpty(ListItem.Mpaa) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B]Rated: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Mpaa) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B]$LOCALIZE[31017]: [/B]][CR]</value>
 	</variable>
 	<variable name="RI_Network_Season">
 		<value condition="!String.IsEmpty(ListItem.Studio) + [!String.IsEmpty(ListItem.Year) | !String.IsEmpty(ListItem.Premiered) | !String.IsEmpty(ListItem.Mpaa)] + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B] • [/B]]</value>
 		<value condition="!String.IsEmpty(ListItem.Studio) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio]</value>
-		<value condition="!String.IsEmpty(ListItem.Studio) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B]Network: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Studio) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B]$LOCALIZE[31935]: [/B]][CR]</value>
 	</variable>
 	<variable name="RI_Mpaa">
 		<value condition="!String.IsEmpty(ListItem.Mpaa) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B] • [/B]]</value>
-		<value condition="!String.IsEmpty(ListItem.Mpaa) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B]Rated: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Mpaa) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B]$LOCALIZE[31017]: [/B]][CR]</value>
 	</variable>
 	<!-- Genre -->
 	<variable name="RI_Genre">
 		<value condition="!String.IsEmpty(ListItem.Genre) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Genre,[B] • [/B]]</value>
-		<value condition="!String.IsEmpty(ListItem.Genre) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Genre,[B]Genre: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Genre) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Genre,[B]$LOCALIZE[515]: [/B]][CR]</value>
 	</variable>
 	<!-- Director -->
 	<variable name="RI_Director">
@@ -1145,7 +1139,7 @@
 	<!-- Network -->
 	<variable name="RI_Network">
 		<value condition="!String.IsEmpty(ListItem.Studio) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B] • [/B]]</value>
-		<value condition="!String.IsEmpty(ListItem.Studio) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B]Network: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Studio) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B]$LOCALIZE[31935]: [/B]][CR]</value>
 	</variable>
 	<!-- Total Seasons -->
 	<variable name="RI_TotalSeasons">
@@ -1155,17 +1149,17 @@
 	<!-- Status -->
 	<variable name="RI_Status">
 		<value condition="!String.IsEmpty(ListItem.Status) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Status,[B] • [/B]]</value>
-		<value condition="!String.IsEmpty(ListItem.Status) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Status,[B]Status: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Status) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Status,[B]$LOCALIZE[31936]: [/B]][CR]</value>
 	</variable>
 	<!-- Runtime -->
 	<variable name="RI_Runtime">
 		<value condition="!String.IsEmpty(ListItem.Duration) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(h),[B] • [/B], hr] $INFO[ListItem.Duration(m),, mins]</value>
-		<value condition="!String.IsEmpty(ListItem.Duration) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(h),[B]Runtime: [/B], hr] $INFO[ListItem.Duration(m),, mins][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Duration) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(h),[B]$LOCALIZE[31760]: [/B], hr] $INFO[ListItem.Duration(m),, mins][CR]</value>
 	</variable>
 	<!-- Runtime Episodes -->
 	<variable name="RI_RuntimeEpisodes">
 		<value condition="!String.IsEmpty(ListItem.Duration) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(mins),[B] • [/B], mins]</value>
-		<value condition="!String.IsEmpty(ListItem.Duration) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(mins),[B]Runtime: [/B], mins][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Duration) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(mins),[B]$LOCALIZE[31760]: [/B], mins][CR]</value>
 	</variable>
 	<!-- Ends at: -->
 	<variable name="RI_Endsat">
@@ -1180,26 +1174,38 @@
 	<!-- Released -->
 	<variable name="_Year">
 		<value condition="!String.IsEmpty(ListItem.Year) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year]</value>
-		<value condition="!String.IsEmpty(ListItem.Year) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year,[B]Released: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Year) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year,[B]$LOCALIZE[31759]: [/B]][CR]</value>
 	</variable>
 	<!-- Aired -->
 	<variable name="_Aired">
 		<value condition="!String.IsEmpty(ListItem.Premiered) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered]</value>
-		<value condition="!String.IsEmpty(ListItem.Premiered) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered,[B]Aired: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Premiered) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered,[B]$LOCALIZE[31937]: [/B]][CR]</value>
 	</variable>
 	<!-- MPAA Rating -->
+	<variable name="_Year_Season">
+		<value condition="!String.IsEmpty(ListItem.Year) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year]</value>
+		<value condition="!String.IsEmpty(ListItem.Premiered) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered]</value>
+		<value condition="!String.IsEmpty(ListItem.Year) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Year,[B]$LOCALIZE[31759]: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Premiered) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Premiered,[B]$LOCALIZE[31937]: [/B]][CR]</value>
+	</variable>
 	<variable name="_Mpaa_Season">
+		<value condition="!String.IsEmpty(ListItem.Mpaa) + [!String.IsEmpty(ListItem.Year) | !String.IsEmpty(ListItem.Premiered)] + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B] • [/B]]</value>
 		<value condition="!String.IsEmpty(ListItem.Mpaa) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa]</value>
-		<value condition="!String.IsEmpty(ListItem.Mpaa) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B]Rated: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Mpaa) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B]$LOCALIZE[31017]: [/B]][CR]</value>
+	</variable>
+	<variable name="_Network_Season">
+		<value condition="!String.IsEmpty(ListItem.Studio) + [!String.IsEmpty(ListItem.Year) | !String.IsEmpty(ListItem.Premiered) | !String.IsEmpty(ListItem.Mpaa)] + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B] • [/B]]</value>
+		<value condition="!String.IsEmpty(ListItem.Studio) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio]</value>
+		<value condition="!String.IsEmpty(ListItem.Studio) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B]$LOCALIZE[31935]: [/B]][CR]</value>
 	</variable>
 	<variable name="_Mpaa">
 		<value condition="!String.IsEmpty(ListItem.Mpaa) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B] • [/B]]</value>
-		<value condition="!String.IsEmpty(ListItem.Mpaa) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B]Rated: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Mpaa) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Mpaa,[B]$LOCALIZE[31017]: [/B]][CR]</value>
 	</variable>
 	<!-- Genre -->
 	<variable name="_Genre">
 		<value condition="!String.IsEmpty(ListItem.Genre) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Genre,[B] • [/B]]</value>
-		<value condition="!String.IsEmpty(ListItem.Genre) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Genre,[B]Genre: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Genre) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Genre,[B]$LOCALIZE[515]: [/B]][CR]</value>
 	</variable>
 	<!-- Director -->
 	<variable name="_Director">
@@ -1209,7 +1215,7 @@
 	<!-- Network -->
 	<variable name="_Network">
 		<value condition="!String.IsEmpty(ListItem.Studio) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B] • [/B]]</value>
-		<value condition="!String.IsEmpty(ListItem.Studio) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B]Network: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Studio) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Studio,[B]$LOCALIZE[31935]: [/B]][CR]</value>
 	</variable>
 	<!-- Total Seasons -->
 	<variable name="_TotalSeasons">
@@ -1219,17 +1225,17 @@
 	<!-- Status -->
 	<variable name="_Status">
 		<value condition="!String.IsEmpty(ListItem.Status) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Status,[B] • [/B]]</value>
-		<value condition="!String.IsEmpty(ListItem.Status) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Status,[B]Status: [/B]][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Status) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Status,[B]$LOCALIZE[31936]: [/B]][CR]</value>
 	</variable>
 	<!-- Runtime -->
 	<variable name="_Runtime">
 		<value condition="!String.IsEmpty(ListItem.Duration) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(h),[B] • [/B], hr] $INFO[ListItem.Duration(m),, mins]</value>
-		<value condition="!String.IsEmpty(ListItem.Duration) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(h),[B]Runtime: [/B], hr] $INFO[ListItem.Duration(m),, mins][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Duration) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(h),[B]$LOCALIZE[31760]: [/B], hr] $INFO[ListItem.Duration(m),, mins][CR]</value>
 	</variable>
 	<!-- Runtime Episodes -->
 	<variable name="_RuntimeEpisodes">
 		<value condition="!String.IsEmpty(ListItem.Duration) + Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(mins),[B] • [/B], mins]</value>
-		<value condition="!String.IsEmpty(ListItem.Duration) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(mins),[B]Runtime: [/B], mins][CR]</value>
+		<value condition="!String.IsEmpty(ListItem.Duration) + !Skin.HasSetting(Enable.AlternateInfo)">$INFO[ListItem.Duration(mins),[B]$LOCALIZE[31760]: [/B], mins][CR]</value>
 	</variable>
 	<!-- Ends at: -->
 	<variable name="_Endsat">
@@ -1273,22 +1279,27 @@
 	</variable>
 	<!-- Power Button Modes -->
 	<variable name="PowerButtonModeVar">
-		<value condition="String.IsEqual(Skin.String(PowerButtonMode),Force Close)">Force Close</value>
-		<value condition="String.IsEqual(Skin.String(PowerButtonMode),Quit Kodi)">Quit Kodi (Safely Close)</value>
-		<value condition="String.IsEqual(Skin.String(PowerButtonMode),Show Shutdown Menu)">Show Shutdown Menu</value>
-		<value>Show Shutdown Menu</value>
+		<value condition="String.IsEqual(Skin.String(PowerButtonMode),Force Close)">$LOCALIZE[31910]</value>
+		<value condition="String.IsEqual(Skin.String(PowerButtonMode),Quit Kodi)">$LOCALIZE[31911]</value>
+		<value condition="String.IsEqual(Skin.String(PowerButtonMode),Show Shutdown Menu)">$LOCALIZE[31912]</value>
+		<value>$LOCALIZE[31912]</value>
+	</variable>
+	<variable name="PowerButtonModeToggleVar">
+		<value condition="String.IsEqual(Skin.String(PowerButtonMode),Force Close)">Skin.SetString(PowerButtonMode,Quit Kodi)</value>
+		<value condition="String.IsEqual(Skin.String(PowerButtonMode),Quit Kodi)">Skin.SetString(PowerButtonMode,Show Shutdown Menu)</value>
+		<value>Skin.SetString(PowerButtonMode,Force Close)</value>
 	</variable>
 	<!-- MOVIES -->
 	<variable name="MenuMovieToggleLabelVar">
 		<value condition="!String.IsEmpty(Skin.String(MenuMovieLabelDB))">$INFO[Skin.String(MenuMovieLabelDB)]</value>
-		<value condition="!Skin.HasSetting(HomeMenuNoMoviesButton)">Movies</value>
-		<value>Movies</value>
+		<value condition="!Skin.HasSetting(HomeMenuNoMoviesButton)">$LOCALIZE[342]</value>
+		<value>$LOCALIZE[342]</value>
 	</variable>
 	<!-- TV SHOWS -->
 	<variable name="MenuTVShowToggleLabelVar">
 		<value condition="!String.IsEmpty(Skin.String(MenuTVShowLabelDB))">$INFO[Skin.String(MenuTVShowLabelDB)]</value>
-		<value condition="!Skin.HasSetting(HomeMenuNoTVShowsButton)">TV Shows</value>
-		<value>TV Shows</value>
+		<value condition="!Skin.HasSetting(HomeMenuNoTVShowsButton)">$LOCALIZE[20343]</value>
+		<value>$LOCALIZE[20343]</value>
 	</variable>
 	<!-- CUSTOM 1 -->
 	<variable name="MenuCustom1ToggleLabelVar">
@@ -1333,25 +1344,26 @@
 	</variable>
 	<!-- FENtastic Look & Feel Experience -->
 	<variable name="LookFeelLabel">
-		<value condition="Skin.HasSetting(FENtasticHybrid)">FENtastic Hybrid</value>
-		<value condition="Skin.HasSetting(ClassicFENtastic)">Classic FENtastic</value>
-		<value condition="Skin.HasSetting(CinemaLookFeel)">Cinema</value>
-		<value condition="Skin.HasSetting(EstuaryLookFeel)">Estuary</value>
-		<value>FENtastic Plus</value>
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">$LOCALIZE[31981]</value>
+		<value condition="Skin.HasSetting(FENtasticHybrid)">$LOCALIZE[31977]</value>
+		<value condition="Skin.HasSetting(ClassicFENtastic)">$LOCALIZE[31978]</value>
+		<value condition="Skin.HasSetting(CinemaLookFeel)">$LOCALIZE[31913]</value>
+		<value condition="Skin.HasSetting(EstuaryLookFeel)">$LOCALIZE[31982]</value>
+		<value>$LOCALIZE[31976]</value>
 	</variable>
 	<!-- OSD Audio Button Behaviour -->
 	<variable name="OSDAudioButtonModeVar">
-		<value condition="String.IsEqual(Skin.String(OSDAudioButtonMode),Next audio stream)">Next audio stream</value>
-		<value condition="String.IsEqual(Skin.String(OSDAudioButtonMode),Audio settings)">Audio settings</value>
-		<value condition="String.IsEqual(Skin.String(OSDAudioButtonMode),Disabled)">Disabled</value>
-		<value>Audio settings</value>
+		<value condition="String.IsEqual(Skin.String(OSDAudioButtonMode),Next audio stream)">$LOCALIZE[31914]</value>
+		<value condition="String.IsEqual(Skin.String(OSDAudioButtonMode),Audio settings)">$LOCALIZE[31620]</value>
+		<value condition="String.IsEqual(Skin.String(OSDAudioButtonMode),Disabled)">$LOCALIZE[31915]</value>
+		<value>$LOCALIZE[31620]</value>
 	</variable>
 	<!-- OSD Subtitle Button Behaviour -->
 	<variable name="OSDSubtitleButtonModeVar">
-		<value condition="String.IsEqual(Skin.String(OSDSubtitleButtonMode),Next subtitle)">Next subtitle</value>
-		<value condition="String.IsEqual(Skin.String(OSDSubtitleButtonMode),Subtitle settings)">Subtitle settings</value>
-		<value condition="String.IsEqual(Skin.String(OSDSubtitleButtonMode),Disabled)">Disabled</value>
-		<value>Subtitle settings</value>
+		<value condition="String.IsEqual(Skin.String(OSDSubtitleButtonMode),Next subtitle)">$LOCALIZE[31916]</value>
+		<value condition="String.IsEqual(Skin.String(OSDSubtitleButtonMode),Subtitle settings)">$LOCALIZE[31621]</value>
+		<value condition="String.IsEqual(Skin.String(OSDSubtitleButtonMode),Disabled)">$LOCALIZE[31915]</value>
+		<value>$LOCALIZE[31621]</value>
 	</variable>
 	<!-- OSD Information Year & Genre & Duration -->	
 	<variable name="VideoInfoYearGenreDuration">
@@ -1437,7 +1449,7 @@
 	</variable>
 	<!-- Profile Identification -->
 	<variable name="ProfileIdentificationPlusLabel2Var">
-		<value condition="Skin.HasSetting(show_profileboth)">Name and avatar</value>
+		<value condition="Skin.HasSetting(show_profileboth)">$LOCALIZE[31624]</value>
 		<value condition="Skin.HasSetting(show_profilename)">$LOCALIZE[31165]</value>
 		<value condition="Skin.HasSetting(show_profileavatar)">$LOCALIZE[31166]</value>
 		<value>$LOCALIZE[16018]</value>
@@ -1450,7 +1462,7 @@
 		<value condition="String.IsEqual(Skin.String(SelectedPreConfigAddon),umbrella)">Umbrella</value>
 		<value condition="String.IsEqual(Skin.String(SelectedPreConfigAddon),gears)">The Gears</value>
 		<value condition="String.IsEqual(Skin.String(SelectedPreConfigAddon),tmdbh)">TMDb Helper</value>
-		<value>Pre-Made Configuration</value>
+		<value>$LOCALIZE[31917]</value>
 	</variable>
 	<!-- Dialog Heights 1-8 items -->
 	<variable name="DialogHeight1-2">
@@ -1476,14 +1488,14 @@
 	</variable>
 	<!-- Top Bar Custom Menu Size Label -->
 	<variable name="TopBarCustomMenuSizeLabel">
-		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),2)">1-2 items</value>
-		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),3)">3 items</value>
-		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),4)">4 items</value>
-		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),5)">5 items</value>
-		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),6)">6 items</value>
-		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),7)">7 items</value>
-		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),8)">8 items</value>
-		<value>3 items</value>
+		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),2)">1-2 $LOCALIZE[31036]</value>
+		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),3)">3 $LOCALIZE[31036]</value>
+		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),4)">4 $LOCALIZE[31036]</value>
+		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),5)">5 $LOCALIZE[31036]</value>
+		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),6)">6 $LOCALIZE[31036]</value>
+		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),7)">7 $LOCALIZE[31036]</value>
+		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuSize),8)">8 $LOCALIZE[31036]</value>
+		<value>3 $LOCALIZE[31036]</value>
 	</variable>
 	<!-- Top Bar Custom Menu Size Toggle -->
 	<variable name="TopBarCustomMenuSizeToggleVar">
@@ -1497,7 +1509,238 @@
 		<value>Skin.SetString(TopBarCustomMenuSize,3)</value>
 	</variable>
 	<variable name="MyPresetsSwitchIconVar">
-		<value condition="Skin.HasSetting(FENtastic.Preset.SwitchIconOn)">icons/profiles/on.png</value>
-		<value>icons/profiles/off.png</value>
+		<value condition="Skin.HasSetting(FENtastic.Preset.SwitchIconOn)">icons/profiles/presets1.png</value>
+		<value>icons/profiles/presets.png</value>
+	</variable>
+	<variable name="TopBarLogoColour">
+		<value condition="Skin.HasSetting(DisableTopBarLogoColour)">FFFFFFFF</value>
+		<value>button_focus</value>
+	</variable>
+	<variable name="MainMenuLayoutLabel">
+		<value condition="[!Skin.HasSetting(CinemaLookFeel) + String.IsEqual(Skin.String(MainMenuLayout),Icons only)]">$LOCALIZE[31918]</value>
+		<value>$LOCALIZE[31737]</value>
+	</variable>
+	<variable name="MainMenuLayoutToggleVar">
+		<value condition="String.IsEqual(Skin.String(MainMenuLayout),Icons only)">Skin.Reset(MainMenuLayout)</value>
+		<value>Skin.SetString(MainMenuLayout,Icons only)</value>
+	</variable>
+	<variable name="MainMenuPanelOpacityLabel">
+		<value condition="!String.IsEmpty(Skin.String(MainMenuPanelOpacity))">$INFO[Skin.String(MainMenuPanelOpacity)]</value>
+		<value>100%</value>
+	</variable>
+	<variable name="MainMenuPanelOpacityColour">
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),0%)">00FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),10%)">1AFFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),20%)">33FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),30%)">4CFFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),40%)">66FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),50%)">80FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),60%)">99FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),70%)">B2FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),80%)">CCFFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),90%)">E6FFFFFF</value>
+		<value condition="String.IsEqual(Skin.String(MainMenuPanelOpacity),100%)">FFFFFFFF</value>
+		<value>FFFFFFFF</value>
+	</variable>
+	<variable name="TopBarCustomMenuIconVar">
+		<value condition="!String.IsEmpty(Skin.String(TopBarCustomMenuIcon))">$INFO[Skin.String(TopBarCustomMenuIcon)]</value>
+		<value>icons/system.png</value>
+	</variable>
+	<variable name="HomeTouchScrollingMethodLabel">
+		<value condition="$EXP[HomeTouchScrollbarSelected]">$LOCALIZE[31632]</value>
+		<value condition="$EXP[HomeTouchSwipeSelected] + ![Skin.HasSetting(CinemaLookFeel) | [!Skin.HasSetting(Enable.FullscreenWidgets) + !String.IsEqual(Skin.String(MainMenuLayout),Icons only)]]">$LOCALIZE[31631]</value>
+		<value condition="$EXP[HomeTouchSwipeSelected]">$LOCALIZE[31630]</value>
+		<value>$LOCALIZE[31629]</value>
+	</variable>
+	<variable name="HomeTouchScrollingMethodToggleVar">
+		<value condition="$EXP[HomeTouchSwipeSelected]">Skin.SetString(HomeTouchScrollingMethod,ArrowButtons)</value>
+		<value condition="$EXP[HomeTouchScrollbarSelected]">Skin.SetString(HomeTouchScrollingMethod,SwipeStrip)</value>
+		<value>Skin.SetString(HomeTouchScrollingMethod,Scrollbar)</value>
+	</variable>
+	<variable name="TabWidgetVisibilityLabel">
+		<value condition="Skin.HasSetting(TabWidgetAlwaysShowTabs)">$LOCALIZE[31919]</value>
+		<value>$LOCALIZE[31920]</value>
+	</variable>
+	<variable name="StackedWidgetLoadDelayLabel">
+		<value condition="Integer.IsGreater(Skin.String(category_widget_delay),0)">$INFO[Skin.String(category_widget_delay),, $LOCALIZE[31921]]</value>
+		<value>0 $LOCALIZE[31921]</value>
+	</variable>
+	<variable name="TabWidgetLoadDelayLabel">
+		<value condition="Integer.IsGreater(Skin.String(TabWidgetLoadDelay),0)">$INFO[Skin.String(TabWidgetLoadDelay),, $LOCALIZE[31921]]</value>
+		<value>0 $LOCALIZE[31921]</value>
+	</variable>
+	<variable name="ConfluencePresetsShortcutLabel">
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">$LOCALIZE[31922]</value>
+		<value>$LOCALIZE[31923]</value>
+	</variable>
+	<variable name="ConfluenceFavouritesShortcutLabel">
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">$LOCALIZE[31924]</value>
+		<value>$LOCALIZE[31925]</value>
+	</variable>
+	<variable name="ConfluenceAddonShortcutLabel">
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">$LOCALIZE[31926]</value>
+		<value>$LOCALIZE[31927]</value>
+	</variable>
+	<variable name="ConfluenceCustomMenuHeadingLabel">
+		<value condition="String.IsEqual(Skin.String(TopBarCustomMenuLabel),Custom Menu)">$LOCALIZE[31928]</value>
+		<value condition="!String.IsEmpty(Skin.String(TopBarCustomMenuLabel))">$INFO[Skin.String(TopBarCustomMenuLabel)]</value>
+		<value>$LOCALIZE[31928]</value>
+	</variable>
+	<variable name="ManageBarOrderLabel">
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">$LOCALIZE[31929]</value>
+		<value>$LOCALIZE[31930]</value>
+	</variable>
+	<variable name="ResetBarOrderLabel">
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">$LOCALIZE[31931]</value>
+		<value>$LOCALIZE[31932]</value>
+	</variable>
+	<variable name="BarSettingsLabel">
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">$LOCALIZE[31933]</value>
+		<value>$LOCALIZE[31934]</value>
+	</variable>
+	<variable name="DefaultSearchBackgroundImage">
+		<value condition="Skin.HasSetting(ConfluenceLookFeel)">special://skin/extras/backgrounds/confluence.jpg</value>
+		<value condition="Skin.HasSetting(EstuaryLookFeel) | Skin.HasSetting(FENtasticHybrid) | Skin.HasSetting(CinemaLookFeel)">special://skin/extras/backgrounds/pattern6.png</value>
+		<value>special://skin/extras/backgrounds/redblur.jpg</value>
+	</variable>
+	<variable name="SearchResultsBackgroundImage">
+		<value condition="String.IsEqual(Skin.String(SearchResultsBackground),None)"/>
+		<value condition="!String.IsEmpty(Skin.String(SearchResultsBackground))">$INFO[Skin.String(SearchResultsBackground)]</value>
+		<value>$VAR[DefaultSearchBackgroundImage]</value>
+	</variable>
+	<variable name="LocalizedDefaultHomeBackgroundBrightness">
+		<value condition="String.IsEqual(Skin.String(DefaultHomeBackgroundBrightness),Lowest)">$LOCALIZE[31951]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultHomeBackgroundBrightness),Low)">$LOCALIZE[31896]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultHomeBackgroundBrightness),Medium)">$LOCALIZE[31899]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultHomeBackgroundBrightness),High)">$LOCALIZE[31897]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultHomeBackgroundBrightness),Highest)">$LOCALIZE[31898]</value>
+		<value>$INFO[Skin.String(DefaultHomeBackgroundBrightness)]</value>
+	</variable>
+	<variable name="LocalizedDefaultBackgroundBrightness">
+		<value condition="String.IsEqual(Skin.String(DefaultBackgroundBrightness),Lowest)">$LOCALIZE[31951]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultBackgroundBrightness),Low)">$LOCALIZE[31896]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultBackgroundBrightness),Medium)">$LOCALIZE[31899]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultBackgroundBrightness),High)">$LOCALIZE[31897]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultBackgroundBrightness),Highest)">$LOCALIZE[31898]</value>
+		<value>$INFO[Skin.String(DefaultBackgroundBrightness)]</value>
+	</variable>
+	<variable name="LocalizedDefaultFanartBrightness">
+		<value condition="String.IsEqual(Skin.String(DefaultFanartBrightness),Lowest)">$LOCALIZE[31951]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultFanartBrightness),Low)">$LOCALIZE[31896]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultFanartBrightness),Medium)">$LOCALIZE[31899]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultFanartBrightness),High)">$LOCALIZE[31897]</value>
+		<value condition="String.IsEqual(Skin.String(DefaultFanartBrightness),Highest)">$LOCALIZE[31898]</value>
+		<value>$INFO[Skin.String(DefaultFanartBrightness)]</value>
+	</variable>
+	<variable name="LocalizedSearchBackgroundBrightness">
+		<value condition="String.IsEqual(Skin.String(SearchBackgroundBrightness),Lowest)">$LOCALIZE[31951]</value>
+		<value condition="String.IsEqual(Skin.String(SearchBackgroundBrightness),Low)">$LOCALIZE[31896]</value>
+		<value condition="String.IsEqual(Skin.String(SearchBackgroundBrightness),Medium)">$LOCALIZE[31899]</value>
+		<value condition="String.IsEqual(Skin.String(SearchBackgroundBrightness),High)">$LOCALIZE[31897]</value>
+		<value condition="String.IsEqual(Skin.String(SearchBackgroundBrightness),Highest)">$LOCALIZE[31898]</value>
+		<value>$INFO[Skin.String(SearchBackgroundBrightness)]</value>
+	</variable>
+	<variable name="LocalizedSearchBackgroundOpacity">
+		<value condition="String.IsEqual(Skin.String(SearchBackgroundOpacity),Off)">$LOCALIZE[31881]</value>
+		<value>$INFO[Skin.String(SearchBackgroundOpacity)]</value>
+	</variable>
+	<variable name="LocalizedHomeCustomBackground">
+		<value condition="String.IsEqual(Skin.String(HomeCustomBackground),None)">$LOCALIZE[16018]</value>
+		<value>$VAR[HomeCustomBackgroundImage]</value>
+	</variable>
+	<variable name="LocalizedCustomBackground">
+		<value condition="String.IsEqual(Skin.String(CustomBackground),None)">$LOCALIZE[16018]</value>
+		<value>$INFO[Skin.String(CustomBackground)]</value>
+	</variable>
+	<variable name="LocalizedSearchResultsBackground">
+		<value condition="String.IsEqual(Skin.String(SearchResultsBackground),None)">$LOCALIZE[16018]</value>
+		<value>$VAR[SearchResultsBackgroundImage]</value>
+	</variable>
+	<variable name="LocalizedHomeLogo">
+		<value condition="String.IsEqual(Skin.String(CustomLogo),None)">$LOCALIZE[16018]</value>
+		<value>$VAR[HomeLogoSettingLabel]</value>
+	</variable>
+	<variable name="LocalizedCurrentSkinColor">
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Teal)">$LOCALIZE[31727]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Emerald)">$LOCALIZE[31713]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Aqua)">$LOCALIZE[31705]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Sapphire)">$LOCALIZE[31724]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Estuary)">Estuary</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Green)">$LOCALIZE[31715]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Midnight)">$LOCALIZE[31718]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Monochrome)">$LOCALIZE[31719]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Cobalt)">$LOCALIZE[31709]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Chartreuse)">$LOCALIZE[31708]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Indigo)">$LOCALIZE[31716]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Slate)">$LOCALIZE[31725]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Brown)">$LOCALIZE[31706]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Purple)">$LOCALIZE[31722]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Charcoal)">$LOCALIZE[31707]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Concrete)">$LOCALIZE[31710]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Lavender)">$LOCALIZE[31717]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Violet)">$LOCALIZE[31728]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),FENtastic Plus)">$LOCALIZE[31976]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Copper)">$LOCALIZE[31711]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Orange)">$LOCALIZE[31720]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Gold)">$LOCALIZE[31714]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Crimson)">$LOCALIZE[31712]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Pink)">$LOCALIZE[31721]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Classic FENtastic)">$LOCALIZE[31978]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),FENtastic Hybrid)">$LOCALIZE[31977]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Rose)">$LOCALIZE[31723]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Tangerine)">$LOCALIZE[31726]</value>
+		<value condition="String.IsEqual(Skin.String(CurrentSkinColor),Amber)">$LOCALIZE[31704]</value>
+		<value>$INFO[Skin.String(CurrentSkinColor)]</value>
+	</variable>
+	<variable name="MenuCustom1ToggleLabelVarLocalized">
+		<value condition="!String.IsEmpty(Skin.String(MenuCustom1LabelDB))">$INFO[Skin.String(MenuCustom1LabelDB)]</value>
+		<value condition="!Skin.HasSetting(HomeMenuNoCustom1Button)">$LOCALIZE[31952]</value>
+		<value>$LOCALIZE[31952]</value>
+	</variable>
+	<variable name="MenuCustom2ToggleLabelVarLocalized">
+		<value condition="!String.IsEmpty(Skin.String(MenuCustom2LabelDB))">$INFO[Skin.String(MenuCustom2LabelDB)]</value>
+		<value condition="!Skin.HasSetting(HomeMenuNoCustom2Button)">$LOCALIZE[31953]</value>
+		<value>$LOCALIZE[31953]</value>
+	</variable>
+	<variable name="MenuCustom3ToggleLabelVarLocalized">
+		<value condition="!String.IsEmpty(Skin.String(MenuCustom3LabelDB))">$INFO[Skin.String(MenuCustom3LabelDB)]</value>
+		<value condition="!Skin.HasSetting(HomeMenuNoCustom3Button)">$LOCALIZE[31954]</value>
+		<value>$LOCALIZE[31954]</value>
+	</variable>
+	<variable name="MenuCustom4ToggleLabelVarLocalized">
+		<value condition="!String.IsEmpty(Skin.String(MenuCustom4LabelDB))">$INFO[Skin.String(MenuCustom4LabelDB)]</value>
+		<value condition="!Skin.HasSetting(HomeMenuNoCustom4Button)">$LOCALIZE[31955]</value>
+		<value>$LOCALIZE[31955]</value>
+	</variable>
+	<variable name="MenuCustom5ToggleLabelVarLocalized">
+		<value condition="!String.IsEmpty(Skin.String(MenuCustom5LabelDB))">$INFO[Skin.String(MenuCustom5LabelDB)]</value>
+		<value condition="!Skin.HasSetting(HomeMenuNoCustom5Button)">$LOCALIZE[31956]</value>
+		<value>$LOCALIZE[31956]</value>
+	</variable>
+	<variable name="MenuCustom6ToggleLabelVarLocalized">
+		<value condition="!String.IsEmpty(Skin.String(MenuCustom6LabelDB))">$INFO[Skin.String(MenuCustom6LabelDB)]</value>
+		<value condition="!Skin.HasSetting(HomeMenuNoCustom6Button)">$LOCALIZE[31957]</value>
+		<value>$LOCALIZE[31957]</value>
+	</variable>
+	<variable name="LocalizedCinemaDefaultSection">
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),movies)">$LOCALIZE[342]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),tvshows)">$LOCALIZE[20343]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),music)">$LOCALIZE[2]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),musicvideos)">$LOCALIZE[20389]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),livetv)">$LOCALIZE[31734]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),radio)">$LOCALIZE[19021]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),games)">$LOCALIZE[15016]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),addons)">$LOCALIZE[24001]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),pictures)">$LOCALIZE[1]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),video)">$LOCALIZE[3]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),favorites)">$LOCALIZE[10134]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),weather)">$LOCALIZE[8]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),custom1)">$VAR[MenuCustom1ToggleLabelVarLocalized]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),custom2)">$VAR[MenuCustom2ToggleLabelVarLocalized]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),custom3)">$VAR[MenuCustom3ToggleLabelVarLocalized]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),custom4)">$VAR[MenuCustom4ToggleLabelVarLocalized]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),custom5)">$VAR[MenuCustom5ToggleLabelVarLocalized]</value>
+		<value condition="String.IsEqual(Skin.String(CinemaDefaultSection),custom6)">$VAR[MenuCustom6ToggleLabelVarLocalized]</value>
+		<value>$INFO[Skin.String(CinemaDefaultSectionLabel)]</value>
 	</variable>
 </includes>

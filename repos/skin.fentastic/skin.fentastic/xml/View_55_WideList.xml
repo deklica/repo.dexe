@@ -57,6 +57,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -91,6 +92,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -139,6 +141,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -173,6 +176,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -221,6 +225,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -255,6 +260,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -303,6 +309,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -337,6 +344,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -385,6 +393,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -419,6 +428,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -480,6 +490,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -514,6 +525,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -575,6 +587,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -609,6 +622,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -694,6 +708,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -728,6 +743,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -789,6 +805,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -823,6 +840,7 @@
 								<aligny>center</aligny>
 								<font>font32_title</font>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>
@@ -858,6 +876,7 @@
 							<label>$INFO[ListItem.Rating]</label>
 							<visible>!String.IsEqual(ListItem.DBtype,tvshow) + !String.IsEqual(ListItem.DbType,season)</visible>
 							<shadowcolor>text_shadow</shadowcolor>
+							<visible>$EXP[ratings_info_standard]</visible>
 						</control>
 						<control type="label">
 							<left>105</left>
@@ -893,6 +912,7 @@
 								<aligny>center</aligny>
 								<textcolor>unfocused_text</textcolor>
 								<label>  •  $INFO[ListItem.Rating]</label>
+								<visible>$EXP[ratings_info_standard]</visible>
 							</control>
 							<shadowcolor>text_shadow</shadowcolor>
 						</control>

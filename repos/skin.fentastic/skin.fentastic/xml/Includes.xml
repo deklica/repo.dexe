@@ -1,9 +1,13 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <includes>
 	<include file="Defaults.xml"/>
 	<include file="Includes_Home.xml"/>
+	<include file="Includes_StandardHome.xml"/>
+	<include file="Includes_ConfluenceWidgets.xml"/>
+	<include file="Includes_ConfluenceHome.xml"/>
 	<include file="Includes_MainMenu.xml"/>
 	<include file="Includes_Animations.xml"/>
+	<include file="Includes_AnimatedThemes.xml"/>
 	<include file="Includes_AddonPanel.xml"/>
 	<include file="Includes_Games.xml"/>
 	<include file="Includes_MediaMenu.xml"/>
@@ -72,6 +76,16 @@
 	<expression name="infodialog_active">Window.IsActive(musicinformation) | Window.IsActive(songinformation) | Window.IsActive(movieinformation) | Window.IsActive(addoninformation) | Window.IsActive(pvrguideinfo) | Window.IsActive(pvrrecordinginfo) | Window.IsActive(pictureinfo) | Window.IsVisible(script-embuary-video.xml) | Window.IsVisible(script-embuary-person.xml) | Window.IsVisible(script-embuary-image.xml)</expression>
 	<expression name="sidebar_visible">ControlGroup(9000).HasFocus | Control.HasFocus(6130) | Control.HasFocus(6131)</expression>
 	<expression name="ProgessBarMovie">String.IsEqual(ListItem.DBtype,movie) + !String.IsEmpty(Container($PARAM[id]).ListItem.Property(WatchedProgress)) + !Integer.IsEqual(Container($PARAM[id]).ListItem.Property(WatchedProgress),0)</expression>
+	<expression name="MainMenuPanelVisible">!Skin.HasSetting(CinemaLookFeel) + !Skin.HasSetting(ConfluenceLookFeel) + [[Skin.HasSetting(EstuaryLookFeel) + !Skin.HasSetting(DisableEstuaryMainMenuPanel)] | [!Skin.HasSetting(EstuaryLookFeel) + Skin.HasSetting(UseEstuaryMainMenuPanel)]]</expression>
+	<expression name="ratings_info_mdblist">Skin.HasSetting(ratings.info.mdblist) + !Skin.HasSetting(ratings.info.standard) + !String.IsEmpty(Skin.String(mdblist_api_key))</expression>
+	<expression name="ratings_info_standard">Skin.HasSetting(ratings.info.standard) + !String.IsEmpty(ListItem.Rating) + !ListItem.IsParentFolder + !ListItem.IsCollection + [String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)]</expression>
+	<expression name="ratings_widget_mdblist">Skin.HasSetting(ratings.widget.mdblist) + !Skin.HasSetting(ratings.widget.standard) + !String.IsEmpty(Skin.String(mdblist_api_key))</expression>
+	<expression name="ratings_widget_standard">Skin.HasSetting(ratings.widget.standard) + !String.IsEmpty(ListItem.Rating) + !ListItem.IsParentFolder + !ListItem.IsCollection + [String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)]</expression>
+	<!-- Home touch scrolling method: default to the swipe strip when no mode is saved. -->
+	<expression name="HomeTouchSwipeSelected">[String.IsEqual(Skin.String(HomeTouchScrollingMethod),SwipeStrip) | String.IsEmpty(Skin.String(HomeTouchScrollingMethod))]</expression>
+	<expression name="HomeTouchScrollbarSelected">String.IsEqual(Skin.String(HomeTouchScrollingMethod),Scrollbar)</expression>
+	<expression name="HomeTouchScrollbarActive">[Skin.HasSetting(touchmode) + String.IsEqual(Skin.String(HomeTouchScrollingMethod),Scrollbar)]</expression>
+	<expression name="TabWidgetDelayEnabled">Integer.IsGreater(Skin.String(TabWidgetLoadDelay),0) + String.IsEqual(Window(Home).Property(fentastic.widgettab.delay_service_ready),true)</expression>
 	<include name="CommonScrollbars">
 		<param name="bottom_offset">list_bottom_offset</param>
 		<definition>
@@ -139,6 +153,9 @@
 	</include>
 	<include name="RatingCircle">
 		<param name="animation">False</param>
+		<param name="label-font">font25_title</param>
+		<param name="label-width">64</param>
+		<param name="label-height">44</param>
 		<definition>
 			<control type="group">
 				<animation effect="fade" time="0" condition="$PARAM[animation]">VisibleChange</animation>
@@ -150,6 +167,9 @@
 					<param name="height" value="$PARAM[height]"/>
 					<param name="label-left" value="$PARAM[label-left]"/>
 					<param name="label-top" value="$PARAM[label-top]"/>
+					<param name="label-font" value="$PARAM[label-font]"/>
+					<param name="label-width" value="$PARAM[label-width]"/>
+					<param name="label-height" value="$PARAM[label-height]"/>
 					<param name="cornerdiffuse" value="$PARAM[cornerdiffuse]"/>
 				</include>
 				<include content="UserRatingContent" condition="Skin.HasSetting(circle_rating)">
@@ -160,30 +180,39 @@
 					<param name="height" value="$PARAM[height]"/>
 					<param name="label-left" value="$PARAM[label-left]"/>
 					<param name="label-top" value="$PARAM[label-top]"/>
+					<param name="label-font" value="$PARAM[label-font]"/>
+					<param name="label-width" value="$PARAM[label-width]"/>
+					<param name="label-height" value="$PARAM[label-height]"/>
 					<param name="cornerdiffuse" value="$PARAM[cornerdiffuse]"/>
 				</include>
 			</control>
 		</definition>
 	</include>
 	<include name="UserRatingContent">
-		<visible>!String.IsEmpty($PARAM[infolabel])</visible>
-		<control type="image">
-			<left>$PARAM[left]</left>
-			<top>$PARAM[top]</top>
-			<width>$PARAM[width]</width>
-			<height>$PARAM[height]</height>
-			<aspectratio>scale</aspectratio>
-			<texture>$PARAM[cornerdiffuse]</texture>
-		</control>
-		<control type="label">
-			<left>$PARAM[label-left]</left>
-			<top>$PARAM[label-top]</top>
-			<align>right</align>
-			<width>44</width>
-			<height>44</height>
-			<font>font20_title</font>
-			<label>$INFO[$PARAM[infolabel]]</label>
-		</control>
+		<param name="label-font">font25_title</param>
+		<param name="label-width">64</param>
+		<param name="label-height">44</param>
+		<definition>
+			<visible>!String.IsEmpty($PARAM[infolabel])</visible>
+			<control type="image">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<aspectratio>scale</aspectratio>
+				<texture>$PARAM[cornerdiffuse]</texture>
+			</control>
+			<control type="label">
+				<left>$PARAM[label-left]</left>
+				<top>$PARAM[label-top]</top>
+				<align>right</align>
+				<width>$PARAM[label-width]</width>
+				<height>$PARAM[label-height]</height>
+				<font>$PARAM[label-font]</font>
+				<shadowcolor>text_shadow</shadowcolor>
+				<label>$INFO[$PARAM[infolabel]]</label>
+			</control>
+		</definition>
 	</include>
 	<include name="InfoList">
 		<param name="item_label">$INFO[ListItem.Year,[COLOR button_focus],[/COLOR]  -  ]$INFO[ListItem.Label]</param>
@@ -1236,6 +1265,7 @@
 			<include>FullScreenDimensions</include>
 			<aspectratio>scale</aspectratio>
 			<texture colordiffuse="$VAR[BackgroundBrightnessVar]" fallback="special://skin/extras/backgrounds/estuary.jpg">$VAR[CustomBackgroundImage]</texture>
+			<visible>!String.IsEqual(Skin.String(CustomBackground),None)</visible>
 		</control>
 		<control type="image">
 			<visible>![Window.IsActive(home) | Window.IsActive(1121)] + [Skin.HasSetting(no_fanart) | String.IsEmpty(Listitem.Art(fanart))] + !Player.HasMedia + !Skin.HasSetting(TrailerPlaying) + Skin.HasSetting(EstuaryLookFeel)</visible>
@@ -1245,13 +1275,15 @@
 			<include>BackgroundDiffuseBrightness</include>
 			<aspectratio>scale</aspectratio>
 			<texture colordiffuse="primary_background" fallback="special://skin/extras/backgrounds/estuary.jpg">$VAR[CustomBackgroundImage]</texture>
+			<visible>!String.IsEqual(Skin.String(CustomBackground),None)</visible>
 		</control>
 		<control type="image">
 			<visible>![Window.IsActive(home) | Window.IsActive(1121)] + [Skin.HasSetting(no_fanart) | String.IsEmpty(Listitem.Art(fanart))] + !Player.HasMedia + !Skin.HasSetting(TrailerPlaying) + !Skin.HasSetting(EstuaryLookFeel)</visible>
 			<depth>DepthBackground</depth>
 			<include>FullScreenDimensions</include>
 			<aspectratio>scale</aspectratio>
-			<texture colordiffuse="$VAR[BackgroundBrightnessVar]" fallback="special://skin/extras/backgrounds/redblur.png">$VAR[CustomBackgroundImage]</texture>
+			<texture colordiffuse="$VAR[BackgroundBrightnessVar]" fallback="special://skin/extras/backgrounds/redblur.jpg">$VAR[CustomBackgroundImage]</texture>
+			<visible>!String.IsEqual(Skin.String(CustomBackground),None)</visible>
 		</control>
 		<control type="image">
 			<visible>![Window.IsActive(home) | Window.IsActive(1121)] + [Skin.HasSetting(no_fanart) | String.IsEmpty(Listitem.Art(fanart))] + !Player.HasMedia + !Skin.HasSetting(TrailerPlaying) + !Skin.HasSetting(EstuaryLookFeel)</visible>
@@ -1260,7 +1292,8 @@
 			<include>FullScreenDimensions</include>
 			<include>BackgroundDiffuseBrightness</include>
 			<aspectratio>scale</aspectratio>
-			<texture colordiffuse="primary_background" fallback="special://skin/extras/backgrounds/redblur.png">$VAR[CustomBackgroundImage]</texture>
+			<texture colordiffuse="primary_background" fallback="special://skin/extras/backgrounds/redblur.jpg">$VAR[CustomBackgroundImage]</texture>
+			<visible>!String.IsEqual(Skin.String(CustomBackground),None)</visible>
 		</control>
 		<control type="image">
 			<visible>![Window.IsActive(home) | Window.IsActive(1121)] + Player.HasMedia + !Skin.HasSetting(TrailerPlaying) + Skin.HasSetting(EstuaryLookFeel)</visible>
@@ -1268,6 +1301,7 @@
 			<include>FullScreenDimensions</include>
 			<aspectratio>scale</aspectratio>
 			<texture colordiffuse="$VAR[BackgroundBrightnessVar]" fallback="special://skin/extras/backgrounds/estuary.jpg">$VAR[CustomBackgroundImage]</texture>
+			<visible>!String.IsEqual(Skin.String(CustomBackground),None)</visible>
 		</control>
 		<control type="image">
 			<visible>![Window.IsActive(home) | Window.IsActive(1121)] + Player.HasMedia + !Skin.HasSetting(TrailerPlaying) + Skin.HasSetting(EstuaryLookFeel)</visible>
@@ -1277,13 +1311,15 @@
 			<include>BackgroundDiffuseBrightness</include>
 			<aspectratio>scale</aspectratio>
 			<texture colordiffuse="primary_background" fallback="special://skin/extras/backgrounds/estuary.jpg">$VAR[CustomBackgroundImage]</texture>
+			<visible>!String.IsEqual(Skin.String(CustomBackground),None)</visible>
 		</control>
 		<control type="image">
 			<visible>![Window.IsActive(home) | Window.IsActive(1121)] + Player.HasMedia + !Skin.HasSetting(TrailerPlaying) + !Skin.HasSetting(EstuaryLookFeel)</visible>
 			<depth>DepthBackground</depth>
 			<include>FullScreenDimensions</include>
 			<aspectratio>scale</aspectratio>
-			<texture colordiffuse="$VAR[BackgroundBrightnessVar]" fallback="special://skin/extras/backgrounds/redblur.png">$VAR[CustomBackgroundImage]</texture>
+			<texture colordiffuse="$VAR[BackgroundBrightnessVar]" fallback="special://skin/extras/backgrounds/redblur.jpg">$VAR[CustomBackgroundImage]</texture>
+			<visible>!String.IsEqual(Skin.String(CustomBackground),None)</visible>
 		</control>
 		<control type="image">
 			<visible>![Window.IsActive(home) | Window.IsActive(1121)] + Player.HasMedia + !Skin.HasSetting(TrailerPlaying) + !Skin.HasSetting(EstuaryLookFeel)</visible>
@@ -1292,10 +1328,12 @@
 			<include>FullScreenDimensions</include>
 			<include>BackgroundDiffuseBrightness</include>
 			<aspectratio>scale</aspectratio>
-			<texture colordiffuse="primary_background" fallback="special://skin/extras/backgrounds/redblur.png">$VAR[CustomBackgroundImage]</texture>
+			<texture colordiffuse="primary_background" fallback="special://skin/extras/backgrounds/redblur.jpg">$VAR[CustomBackgroundImage]</texture>
+			<visible>!String.IsEqual(Skin.String(CustomBackground),None)</visible>
 		</control>
 	</include>
 	<include name="DefaultBackground">
+		<param name="show_animated_theme">true</param>
 		<definition>
 			<control type="videowindow">
 				<depth>DepthBackground</depth>
@@ -1315,7 +1353,7 @@
 					<animation effect="fade" start="100" end="bg_alpha" time="0" condition="!Control.IsVisible(31111)">Conditional</animation>
 					<animation effect="fade" start="0" end="100" time="300" condition="Window.Previous(fullscreenvideo) | Window.Previous(FullscreenGame) | Window.Previous(startup)">WindowOpen</animation>
 					<include>ColoredBackgroundImages</include>
-					<include>RainDropAnimationBackground</include>
+					<include condition="$PARAM[show_animated_theme]">AnimatedThemeBackground</include>
 				</control>
 				<control type="group" id="31111">
 					<visible>![Window.IsActive(Home) | Window.IsActive(1121) | Window.IsActive(favouritesbrowser)] + [![Player.HasVideo | [Player.HasAudio + Visualisation.Enabled + !String.IsEmpty(Visualisation.Name)]] | !String.IsEmpty(Window(Videos).Property(PlayingBackgroundMedia))]</visible>
@@ -1529,13 +1567,13 @@
 	<include name="EstuaryContentPanel">
 		<param name="width">535</param>
 		<param name="left">-40</param>
-		<param name="right"></param>
+		<param name="right"/>
 		<param name="top">-10%</param>
 		<param name="height">120%</param>
 		<param name="flipx">false</param>
 		<definition>
 			<control type="image">
-				<texture flipx="$PARAM[flipx]" colordiffuse="EDFFFFFF">lists/panel.png</texture>
+				<texture flipx="$PARAM[flipx]" colordiffuse="$VAR[MainMenuPanelOpacityColour]">lists/panel.png</texture>
 				<bordertexture border="21">overlays/shadow.png</bordertexture>
 				<bordersize>20</bordersize>
 				<width>$PARAM[width]</width>
@@ -1543,7 +1581,7 @@
 				<right>$PARAM[right]</right>
 				<top>$PARAM[top]</top>
 				<height>$PARAM[height]</height>
-				<visible>!Skin.HasSetting(FENtasticHybrid) + Skin.HasSetting(EstuaryLookFeel)</visible>
+				<visible>$EXP[MainMenuPanelVisible]</visible>
 			</control>
 		</definition>
 	</include>
@@ -1780,8 +1818,143 @@
 			<include condition="$PARAM[focused]">Animation_FocusTextureFade</include>
 		</control>
 	</include>
+	<include name="CompactViewRating">
+		<param name="font">font30_title</param>
+		<param name="height">32</param>
+		<param name="icon_width">35</param>
+		<param name="value_width">60</param>
+		<param name="width">95</param>
+		<definition>
+			<control type="grouplist">
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<orientation>horizontal</orientation>
+				<itemgap>8</itemgap>
+				<visible>![String.IsEmpty(Window.Property(fentastic.$PARAM[rating])) | Skin.HasSetting($PARAM[disable])]</visible>
+				<control type="image">
+					<width>$PARAM[icon_width]</width>
+					<height>$PARAM[height]</height>
+					<aspectratio>keep</aspectratio>
+					<align>left</align>
+					<aligny>center</aligny>
+					<texture>$INFO[Window.Property(fentastic.$PARAM[image])]</texture>
+				</control>
+				<control type="label">
+					<width max="$PARAM[value_width]">auto</width>
+					<height>$PARAM[height]</height>
+					<font>$PARAM[font]</font>
+					<align>left</align>
+					<aligny>center</aligny>
+					<label>$INFO[Window.Property(fentastic.$PARAM[rating])]</label>
+					<textcolor>unfocused_text</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="StandardViewRating">
+		<param name="mode">$EXP[ratings_info_standard]</param>
+		<param name="font">font30_title</param>
+		<param name="height">32</param>
+		<param name="visible">true</param>
+		<definition>
+			<control type="grouplist">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<orientation>horizontal</orientation>
+				<itemgap>8</itemgap>
+				<visible>$PARAM[mode]</visible>
+				<visible>$PARAM[visible]</visible>
+				<control type="image">
+					<width>$PARAM[height]</width>
+					<height>$PARAM[height]</height>
+					<aspectratio>keep</aspectratio>
+					<texture>lists/rating.png</texture>
+				</control>
+				<control type="label">
+					<width>auto</width>
+					<height>$PARAM[height]</height>
+					<font>$PARAM[font]</font>
+					<aligny>center</aligny>
+					<label>$INFO[ListItem.Rating]</label>
+					<textcolor>unfocused_text</textcolor>
+					<shadowcolor>text_shadow</shadowcolor>
+				</control>
+			</control>
+		</definition>
+	</include>
+	<include name="CompactViewRatings">
+		<param name="mode">Window.IsVisible(videos) + $EXP[ratings_info_mdblist]</param>
+		<param name="font">font30_title</param>
+		<param name="height">32</param>
+		<definition>
+			<control type="grouplist">
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>$PARAM[width]</width>
+				<height>$PARAM[height]</height>
+				<orientation>horizontal</orientation>
+				<itemgap>25</itemgap>
+				<visible>$PARAM[mode]</visible>
+				<visible>[String.IsEqual(ListItem.DBtype,movie) | String.IsEqual(ListItem.DBtype,tvshow) | String.IsEqual(ListItem.DBtype,season) | String.IsEqual(ListItem.DBtype,episode)] + !ListItem.IsCollection + !ListItem.IsParentFolder + !String.IsEmpty(ListItem.IMDBNumber)</visible>
+				<visible>!Container.Scrolling</visible>
+				<include content="CompactViewRating">
+					<param name="rating" value="metascore"/>
+					<param name="image" value="metascoreImage"/>
+					<param name="disable" value="Disable.MetacriticRating"/>
+					<param name="font" value="$PARAM[font]"/>
+					<param name="height" value="$PARAM[height]"/>
+				</include>
+				<include content="CompactViewRating">
+					<param name="rating" value="tomatoMeter"/>
+					<param name="image" value="tomatoImage"/>
+					<param name="disable" value="Disable.RTCRating"/>
+					<param name="font" value="$PARAM[font]"/>
+					<param name="height" value="$PARAM[height]"/>
+				</include>
+				<include content="CompactViewRating">
+					<param name="rating" value="tomatoUserMeter"/>
+					<param name="image" value="tomatoUserImage"/>
+					<param name="disable" value="Disable.RTARating"/>
+					<param name="font" value="$PARAM[font]"/>
+					<param name="height" value="$PARAM[height]"/>
+				</include>
+				<include content="CompactViewRating">
+					<param name="rating" value="imdbRating"/>
+					<param name="image" value="imdbImage"/>
+					<param name="disable" value="Disable.IMDbRating"/>
+					<param name="icon_width" value="52"/>
+					<param name="width" value="112"/>
+					<param name="font" value="$PARAM[font]"/>
+					<param name="height" value="$PARAM[height]"/>
+				</include>
+				<include content="CompactViewRating">
+					<param name="rating" value="popularRating"/>
+					<param name="image" value="popularImage"/>
+					<param name="disable" value="Disable.IMDbPopularRating"/>
+					<param name="icon_width" value="25"/>
+					<param name="value_width" value="70"/>
+					<param name="width" value="105"/>
+					<param name="font" value="$PARAM[font]"/>
+					<param name="height" value="$PARAM[height]"/>
+				</include>
+				<include content="CompactViewRating">
+					<param name="rating" value="tmdbRating"/>
+					<param name="image" value="tmdbImage"/>
+					<param name="disable" value="Disable.TMDbRating"/>
+					<param name="icon_width" value="36"/>
+					<param name="width" value="93"/>
+					<param name="font" value="$PARAM[font]"/>
+					<param name="height" value="$PARAM[height]"/>
+				</include>
+			</control>
+		</definition>
+	</include>
 	<include name="RatingsInfoPanel">
 		<control type="grouplist">
+			<visible>$EXP[ratings_info_mdblist]</visible>
 			<left>$PARAM[left]</left>
 			<width>$PARAM[width]</width>
 			<top>$PARAM[top]</top>
@@ -1790,7 +1963,7 @@
 			<control type="textbox">
 				<height>auto</height>
 				<font>font36_title</font>
-				<label>Season $INFO[ListItem.Season], Episode $INFO[ListItem.Episode]</label>
+				<label>$LOCALIZE[20373] $INFO[ListItem.Season], $LOCALIZE[20359] $INFO[ListItem.Episode]</label>
 				<textcolor>unfocused_text</textcolor>
 				<visible>String.IsEqual(ListItem.DbType,episode)</visible>
 			</control>
@@ -1824,7 +1997,7 @@
 						<height>42</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<label>$INFO[Window.Property(fentastic.metascore)]</label>
+						<label>[B]$INFO[Window.Property(fentastic.metascore)][/B]</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 				</control>
@@ -1847,7 +2020,7 @@
 						<height>42</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<label>$INFO[Window.Property(fentastic.tomatoMeter)]</label>
+						<label>[B]$INFO[Window.Property(fentastic.tomatoMeter)][/B]</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 				</control>
@@ -1870,7 +2043,7 @@
 						<height>42</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<label>$INFO[Window.Property(fentastic.tomatoUserMeter)]</label>
+						<label>[B]$INFO[Window.Property(fentastic.tomatoUserMeter)][/B]</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 				</control>
@@ -1893,7 +2066,7 @@
 						<height>42</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<label>$INFO[Window.Property(fentastic.imdbRating)]</label>
+						<label>[B]$INFO[Window.Property(fentastic.imdbRating)][/B]</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 				</control>
@@ -1916,7 +2089,7 @@
 						<height>42</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<label>$INFO[Window.Property(fentastic.popularRating)]</label>
+						<label>[B]$INFO[Window.Property(fentastic.popularRating)][/B]</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 				</control>
@@ -1939,7 +2112,7 @@
 						<height>42</height>
 						<align>center</align>
 						<aligny>center</aligny>
-						<label>$INFO[Window.Property(fentastic.tmdbRating)]</label>
+						<label>[B]$INFO[Window.Property(fentastic.tmdbRating)][/B]</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 				</control>
@@ -1983,7 +2156,7 @@
 				<include content="DialogBackgroundCommons">
 					<param name="width" value="600"/>
 					<param name="height" value="$PARAM[height]"/>
-					<param name="header_label" value="$INFO[Skin.String(TopBarCustomMenuLabel)]"/>
+					<param name="header_label" value="$VAR[ConfluenceCustomMenuHeadingLabel]"/>
 					<param name="header_id" value=""/>
 					<param name="diffusetexture" value="masks/context.png"/>
 				</include>
@@ -2003,4 +2176,5 @@
 			</control>
 		</definition>
 	</include>
+	<include file="Includes_TopBarOrder.xml"/>
 </includes>

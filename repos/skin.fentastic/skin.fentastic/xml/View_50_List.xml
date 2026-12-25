@@ -55,24 +55,39 @@
 						<left>48</left>
 						<top>160</top>
 						<width>540</width>
+						<height>810</height>
+						<fadetime>200</fadetime>
+						<texture diffuse="masks/poster-50.png" fallback="DefaultVideo.png" background="true">$VAR[InfoWallThumbVar]</texture>
+						<aspectratio>stretch</aspectratio>
+						<visible>!String.IsEmpty(ListItem.Art(poster)) + !String.IsEqual(ListItem.DBType,musicvideo)</visible>
+					</control>
+					<control type="image">
+						<depth>DepthContentPopout</depth>
+						<left>48</left>
+						<top>160</top>
+						<width>540</width>
 						<height>850</height>
 						<bottom>124</bottom>
 						<fadetime>200</fadetime>
 						<aspectratio aligny="top">keep</aspectratio>
 						<texture diffuse="masks/poster-50.png" fallback="DefaultVideo.png" background="true">$VAR[InfoWallThumbVar]</texture>
+						<visible>![!String.IsEmpty(ListItem.Art(poster)) + !String.IsEqual(ListItem.DBType,musicvideo)]</visible>
 					</control>
 					<control type="group">
 						<left>540</left>
 						<top>143</top>
 						<include content="RatingCircle">
 							<param name="animation" value="True"/>
-							<param name="left">-72</param>
+							<param name="left">-108</param>
 							<param name="top">17</param>
-							<param name="width">119</param>
-							<param name="height">119</param>
-							<param name="label-left">-16</param>
-							<param name="label-top">38</param>
-							<param name="cornerdiffuse">overlays/overlaybg4.png</param>
+							<param name="width">156</param>
+							<param name="height">156</param>
+							<param name="label-left">-68</param>
+							<param name="label-top">31</param>
+							<param name="cornerdiffuse">overlays/corners/list_rating_156.png</param>
+							<param name="label-font" value="font40_title"/>
+							<param name="label-width" value="96"/>
+							<param name="label-height" value="56"/>
 						</include>
 					</control>
 					<include content="ProgressBar">
@@ -778,7 +793,7 @@
 					<top>105</top>
 					<orientation>vertical</orientation>
 					<itemgap>13</itemgap>
-					<visible>!String.IsEmpty(Skin.String(mdblist_api_key))</visible>
+					<visible>$EXP[ratings_info_mdblist]</visible>
 					<control type="textbox">
 						<aligny>center</aligny>
 						<height>110</height>
@@ -830,7 +845,7 @@
 					<control type="textbox">
 						<height>auto</height>
 						<font>font36_title</font>
-						<label>Season $INFO[ListItem.Season], Episode $INFO[ListItem.Episode]</label>
+						<label>$LOCALIZE[20373] $INFO[ListItem.Season], $LOCALIZE[20359] $INFO[ListItem.Episode]</label>
 						<textcolor>unfocused_text</textcolor>
 						<visible>String.IsEqual(ListItem.DbType,episode)</visible>
 					</control>
@@ -864,7 +879,7 @@
 								<height>42</height>
 								<align>center</align>
 								<aligny>center</aligny>
-								<label>$INFO[Window.Property(fentastic.metascore)]</label>
+								<label>[B]$INFO[Window.Property(fentastic.metascore)][/B]</label>
 								<textcolor>unfocused_text</textcolor>
 							</control>
 						</control>
@@ -887,7 +902,7 @@
 								<height>42</height>
 								<align>center</align>
 								<aligny>center</aligny>
-								<label>$INFO[Window.Property(fentastic.tomatoMeter)]</label>
+								<label>[B]$INFO[Window.Property(fentastic.tomatoMeter)][/B]</label>
 								<textcolor>unfocused_text</textcolor>
 							</control>
 						</control>
@@ -910,7 +925,7 @@
 								<height>42</height>
 								<align>center</align>
 								<aligny>center</aligny>
-								<label>$INFO[Window.Property(fentastic.tomatoUserMeter)]</label>
+								<label>[B]$INFO[Window.Property(fentastic.tomatoUserMeter)][/B]</label>
 								<textcolor>unfocused_text</textcolor>
 							</control>
 						</control>
@@ -933,7 +948,7 @@
 								<height>42</height>
 								<align>center</align>
 								<aligny>center</aligny>
-								<label>$INFO[Window.Property(fentastic.imdbRating)]</label>
+								<label>[B]$INFO[Window.Property(fentastic.imdbRating)][/B]</label>
 								<textcolor>unfocused_text</textcolor>
 							</control>
 						</control>
@@ -956,7 +971,7 @@
 								<height>42</height>
 								<align>center</align>
 								<aligny>center</aligny>
-								<label>$INFO[Window.Property(fentastic.popularRating)]</label>
+								<label>[B]$INFO[Window.Property(fentastic.popularRating)][/B]</label>
 								<textcolor>unfocused_text</textcolor>
 							</control>
 						</control>
@@ -979,7 +994,7 @@
 								<height>42</height>
 								<align>center</align>
 								<aligny>center</aligny>
-								<label>$INFO[Window.Property(fentastic.tmdbRating)]</label>
+								<label>[B]$INFO[Window.Property(fentastic.tmdbRating)][/B]</label>
 								<textcolor>unfocused_text</textcolor>
 							</control>
 						</control>
@@ -1057,7 +1072,7 @@
 				</control>
 				<!-- image control -->
 				<control type="group">
-					<visible>String.IsEmpty(Skin.String(mdblist_api_key))</visible>
+					<visible>![$EXP[ratings_info_mdblist]]</visible>
 					<control type="image">
 						<left>30</left>
 						<top>110</top>
@@ -1116,7 +1131,7 @@
 					<!-- <aspectratio aligny="top">scale</aspectratio> -->
 					<fadetime>300</fadetime>
 					<texture diffuse="masks/landscape.png">$INFO[ListItem.Icon]</texture>
-					<visible>String.IsEmpty(Skin.String(mdblist_api_key)) + String.IsEqual(ListItem.DbType,episode)</visible>
+					<visible>![$EXP[ratings_info_mdblist]] + String.IsEqual(ListItem.DbType,episode)</visible>
 				</control>
 				<control type="image">
 					<left>30</left>
@@ -1157,7 +1172,13 @@
 					<left>30</left>
 					<!-- Plot control -->
 					<control type="group">
-						<visible>String.IsEmpty(Skin.String(mdblist_api_key))</visible>
+						<visible>![$EXP[ratings_info_mdblist]]</visible>
+						<include content="StandardViewRating">
+							<param name="left" value="0"/>
+							<param name="top" value="460"/>
+							<param name="width" value="525"/>
+							<param name="visible" value="Skin.HasSetting(UseLandscape) + !String.IsEqual(ListItem.DBtype,episode)"/>
+						</include>
 						<control type="textbox">
 							<top>460</top>
 							<width>540</width>
@@ -1166,7 +1187,15 @@
 							<textcolor>unfocused_text</textcolor>
 							<autoscroll time="3000" delay="10000" repeat="10000">!System.HasModalDialog + Skin.HasSetting(AutoScroll)</autoscroll>
 							<visible>Skin.HasSetting(UseLandscape)</visible>
+							<animation effect="slide" end="0,38" time="0" condition="$EXP[ratings_info_standard] + Skin.HasSetting(UseLandscape) + !String.IsEqual(ListItem.DBtype,episode)">Conditional</animation>
+							<visible>!String.IsEqual(ListItem.DBtype,episode)</visible>
 						</control>
+						<include content="StandardViewRating">
+							<param name="left" value="0"/>
+							<param name="top" value="346"/>
+							<param name="width" value="525"/>
+							<param name="visible" value="!Skin.HasSetting(UseLandscape) + !String.IsEqual(ListItem.DBtype,episode)"/>
+						</include>
 						<control type="textbox">
 							<top>346</top>
 							<width>525</width>
@@ -1175,6 +1204,8 @@
 							<textcolor>unfocused_text</textcolor>
 							<autoscroll delay="10000" time="3000" repeat="10000">Skin.HasSetting(autoscroll)</autoscroll>
 							<visible>!Skin.HasSetting(UseLandscape)</visible>
+							<animation effect="slide" end="0,38" time="0" condition="$EXP[ratings_info_standard] + !Skin.HasSetting(UseLandscape) + !String.IsEqual(ListItem.DBtype,episode)">Conditional</animation>
+							<visible>!String.IsEqual(ListItem.DBtype,episode)</visible>
 						</control>
 					</control>
 					<control type="textbox" id="15500">
@@ -1188,7 +1219,13 @@
 					</control>
 					<!-- Plot control episodes -->
 					<control type="group">
-						<visible>String.IsEmpty(Skin.String(mdblist_api_key))</visible>
+						<visible>![$EXP[ratings_info_mdblist]]</visible>
+						<include content="StandardViewRating">
+							<param name="left" value="0"/>
+							<param name="top" value="508"/>
+							<param name="width" value="525"/>
+							<param name="visible" value="String.IsEqual(ListItem.DBtype,episode)"/>
+						</include>
 						<control type="textbox" id="15501">
 							<top>503</top>
 							<width>540</width>
@@ -1196,6 +1233,8 @@
 							<autoscroll time="3000" delay="7000" repeat="5000">!System.HasModalDialog + Skin.HasSetting(AutoScroll)</autoscroll>
 							<label>$VAR[InfoPanelEpisode]</label>
 							<textcolor>unfocused_text</textcolor>
+							<animation effect="slide" end="0,43" time="0" condition="$EXP[ratings_info_standard] + String.IsEqual(ListItem.DBtype,episode)">Conditional</animation>
+							<visible>String.IsEqual(ListItem.DBtype,episode)</visible>
 						</control>
 						<control type="textbox">
 							<top>398</top>
@@ -1204,7 +1243,7 @@
 							<height>110</height>
 							<font>font36_title</font>
 							<textcolor>unfocused_text</textcolor>
-							<label>Season $INFO[ListItem.Season], Episode $INFO[ListItem.Episode]</label>
+							<label>$LOCALIZE[20373] $INFO[ListItem.Season], $LOCALIZE[20359] $INFO[ListItem.Episode]</label>
 							<visible>String.IsEqual(ListItem.DbType,episode)</visible>
 						</control>
 					</control>

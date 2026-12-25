@@ -11,12 +11,14 @@
 			<include content="DialogBackgroundCommons">
 				<param name="width" value="600" />
 				<param name="height" value="620" />
-				<param name="header_label" value="Maintenance &amp; Tools" />
+				<param name="header_label" value="$LOCALIZE[31640]" />
 				<param name="header_id" value="" />
 				<param name="diffusetexture" value="masks/addons.png" />
 			</include>
 			<control type="panel" id="9000">
-				<include>ButtonMenuList_dialog</include>
+				<include content="ButtonMenuList_dialog">
+					<param name="panel_height" value="490" />
+				</include>
 				<onback>Dialog.Close(1106)</onback>
 				<onback condition="String.IsEqual(Window(Home).Property(FENtastic.DirectDialog1106),true)">ActivateWindow(1170)</onback>
 				<onback condition="String.IsEqual(Window(Home).Property(FENtastic.DirectDialog1106),true)">ClearProperty(FENtastic.DirectDialog1106,home)</onback>
@@ -28,31 +30,31 @@
 						<onclick>RunAddon(script.module.acctmgr)</onclick>
 					</item>
 					<item>
-						<label>Authorize Services</label>
+						<label>$LOCALIZE[31635]</label>
 						<visible>[System.HasAddon(plugin.video.themoviedb.helper) | System.HasAddon(plugin.video.fenlight) | System.HasAddon(plugin.video.umbrella) | System.HasAddon(plugin.video.pov) | System.HasAddon(plugin.video.gears) | System.HasAddon(plugin.video.redlight) | System.HasAddon(script.module.resolveurl) | System.HasAddon(plugin.video.youtube)] + !Skin.HasSetting(ToolsNoAuthorizeServices)</visible>
 						<onclick>Dialog.Close(1106)</onclick>
 						<onclick>ActivateWindow(1111)</onclick>
 					</item>
 					<item>
-						<label>Maintenance</label>
+						<label>$LOCALIZE[31636]</label>
 						<visible>!Skin.HasSetting(ToolsNoMaintenance)</visible>
 						<onclick>Dialog.Close(1106)</onclick>
 						<onclick>ActivateWindow(1120)</onclick>
 					</item>
 					<item>
-						<label>Skin Presets</label>
+						<label>$LOCALIZE[31637]</label>
 						<visible>!Skin.HasSetting(ToolsNoCustomConfigs) | !Skin.HasSetting(Enable.PreMadeConfigs)</visible>
 						<onclick>Dialog.Close(1106)</onclick>
 						<onclick>ActivateWindow(1126)</onclick>
 					</item>
 					<item>
-						<label>Backup &amp; Restore</label>
+						<label>$LOCALIZE[31638]</label>
 						<visible>!Skin.HasSetting(ToolsNoBackupRestore)</visible>
 						<onclick>Dialog.Close(1106)</onclick>
 						<onclick>ActivateWindow(1123)</onclick>
 					</item>
 					<item>
-						<label>Video Cache Config</label>
+						<label>$LOCALIZE[31639]</label>
 						<visible>!Skin.HasSetting(ToolsNoVideoCacheConfig)</visible>
 						<onclick>Dialog.Close(1106)</onclick>
 						<onclick>RunScript(script.fentastic.helper,mode=advanced_set)</onclick>

@@ -41,9 +41,9 @@
 				<width>410</width>
 				<height>400</height>
 				<font>font13</font>
-				<label>Browse your installed add-ons by category. From here you can open, configure, enable, disable, update, or remove installed add-ons.</label>
+				<label>$LOCALIZE[31744]</label>
 				<textcolor>unfocused_text</textcolor>
-				<visible>Control.HasFocus(8900) + String.IsEqual(ListItem.Label,My add-ons)</visible>
+				<visible>Control.HasFocus(8900) + [String.IsEqual(ListItem.Label,My add-ons) | String.StartsWith(ListItem.FolderPath,addons://user) | String.StartsWith(ListItem.Path,addons://user)]</visible>
 			</control>
 			<control type="textbox">
 				<left>30</left>
@@ -51,9 +51,9 @@
 				<width>410</width>
 				<height>400</height>
 				<font>font13</font>
-				<label>Review add-ons that were recently updated. This helps you quickly see what changed after add-on updates are installed.</label>
+				<label>$LOCALIZE[31745]</label>
 				<textcolor>unfocused_text</textcolor>
-				<visible>Control.HasFocus(8900) + String.IsEqual(ListItem.Label,Recently updated)</visible>
+				<visible>Control.HasFocus(8900) + [String.IsEqual(ListItem.Label,Recently updated) | String.StartsWith(ListItem.FolderPath,addons://recently_updated) | String.StartsWith(ListItem.Path,addons://recently_updated)]</visible>
 			</control>
 			<control type="textbox">
 				<left>30</left>
@@ -61,9 +61,9 @@
 				<width>410</width>
 				<height>400</height>
 				<font>font13</font>
-				<label>Browse installed repositories and install add-ons they provide. Repositories let Kodi retrieve add-ons and check them for updates.</label>
+				<label>$LOCALIZE[31746]</label>
 				<textcolor>unfocused_text</textcolor>
-				<visible>Control.HasFocus(8900) + String.IsEqual(ListItem.Label,Install from repository)</visible>
+				<visible>Control.HasFocus(8900) + [String.IsEqual(ListItem.Label,Install from repository) | String.StartsWith(ListItem.FolderPath,addons://repos) | String.StartsWith(ListItem.Path,addons://repos)]</visible>
 			</control>
 			<control type="textbox">
 				<left>30</left>
@@ -71,9 +71,9 @@
 				<width>410</width>
 				<height>400</height>
 				<font>font13</font>
-				<label>Install an add-on or repository from a ZIP file stored locally or on a network location. Use this for add-ons that are not installed from a repository.</label>
+				<label>$LOCALIZE[31747]</label>
 				<textcolor>unfocused_text</textcolor>
-				<visible>Control.HasFocus(8900) + String.IsEqual(ListItem.Label,Install from zip file)</visible>
+				<visible>Control.HasFocus(8900) + [String.IsEqual(ListItem.Label,Install from zip file) | String.StartsWith(ListItem.FolderPath,addons://install) | String.StartsWith(ListItem.Path,addons://install)]</visible>
 			</control>
 			<control type="textbox">
 				<left>30</left>
@@ -81,9 +81,9 @@
 				<width>415</width>
 				<height>400</height>
 				<font>font13</font>
-				<label>Search available add-ons and repositories to quickly find add-ons you want to install or manage.</label>
+				<label>$LOCALIZE[31748]</label>
 				<textcolor>unfocused_text</textcolor>
-				<visible>Control.HasFocus(8900) + String.IsEqual(ListItem.Label,Search)</visible>
+				<visible>Control.HasFocus(8900) + [String.IsEqual(ListItem.Label,Search) | String.StartsWith(ListItem.FolderPath,addons://search) | String.StartsWith(ListItem.Path,addons://search) | String.IsEqual(ListItem.Label,$LOCALIZE[137])]</visible>
 			</control>
 		</control>
 		<control type="group">
@@ -138,7 +138,7 @@
 						<height>26</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<label>Version:</label>
+						<label>$LOCALIZE[31749]:</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 					<control type="label">
@@ -159,7 +159,7 @@
 						<height>26</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<label>Author:</label>
+						<label>$LOCALIZE[31750]:</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 					<control type="label">
@@ -182,7 +182,7 @@
 						<height>26</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<label>Repository:</label>
+						<label>$LOCALIZE[31751]:</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 					<control type="label">
@@ -205,7 +205,7 @@
 						<height>26</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<label>Update:</label>
+						<label>$LOCALIZE[31752]:</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 					<control type="label">
@@ -227,7 +227,7 @@
 						<height>26</height>
 						<aligny>center</aligny>
 						<font>font12</font>
-						<label>Last updated:</label>
+						<label>$LOCALIZE[31753]:</label>
 						<textcolor>unfocused_text</textcolor>
 					</control>
 					<control type="label">
@@ -318,7 +318,7 @@
 							<height>28</height>
 							<aligny>center</aligny>
 							<font>font12</font>
-							<label>Version:</label>
+							<label>$LOCALIZE[31749]:</label>
 							<textcolor>unfocused_text</textcolor>
 						</control>
 						<control type="label">
@@ -339,7 +339,7 @@
 							<height>28</height>
 							<aligny>center</aligny>
 							<font>font12</font>
-							<label>Author:</label>
+							<label>$LOCALIZE[31750]:</label>
 							<textcolor>unfocused_text</textcolor>
 						</control>
 						<control type="label">
@@ -362,7 +362,7 @@
 							<height>28</height>
 							<aligny>center</aligny>
 							<font>font12</font>
-							<label>Repository:</label>
+							<label>$LOCALIZE[31751]:</label>
 							<textcolor>unfocused_text</textcolor>
 						</control>
 						<control type="label">
@@ -385,7 +385,7 @@
 							<height>28</height>
 							<aligny>center</aligny>
 							<font>font12</font>
-							<label>Update:</label>
+							<label>$LOCALIZE[31752]:</label>
 							<textcolor>unfocused_text</textcolor>
 						</control>
 						<control type="label">
@@ -407,7 +407,7 @@
 							<height>28</height>
 							<aligny>center</aligny>
 							<font>font12</font>
-							<label>Last updated:</label>
+							<label>$LOCALIZE[31753]:</label>
 							<textcolor>unfocused_text</textcolor>
 						</control>
 						<control type="label">

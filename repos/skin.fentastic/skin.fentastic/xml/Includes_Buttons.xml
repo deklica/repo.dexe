@@ -403,7 +403,7 @@
 		</focusedlayout>
 	</include>
 	<include name="ButtonMenuList_dialog">
-		<param name="panel_height">530</param>
+		<param name="panel_height">210</param>
 		<definition>
 			<left>0</left>
 			<top>105</top>
@@ -448,7 +448,7 @@
 		</definition>
 	</include>
 	<include name="ButtonMenuList_presets">
-		<param name="panel_height">530</param>
+		<param name="panel_height">210</param>
 		<definition>
 			<left>0</left>
 			<top>105</top>
