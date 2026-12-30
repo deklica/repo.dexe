@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.realcopacetic" name="realcopacetic Repository" version="1.1" provider-name="realcopacetic">
+<addon id="repository.realcopacetic" name="realcopacetic Repository" version="1.3" provider-name="realcopacetic">
     <extension point="xbmc.addon.repository" name="realcopacetic Repository">
         <dir>
             <info compressed="false">https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/repo/zips/addons.xml</info>
@@ -11,10 +11,15 @@
             <checksum>https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/nexus/zips/addons.xml.md5</checksum>
             <datadir zip="true">https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/nexus/zips/</datadir>
         </dir>
-        <dir minversion="20.9.1">
+        <dir minversion="20.9.1" maxversion="21.9.0">
             <info compressed="false">https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/omega/zips/addons.xml</info>
             <checksum>https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/omega/zips/addons.xml.md5</checksum>
             <datadir zip="true">https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/omega/zips/</datadir>
+        </dir>
+        <dir minversion="21.9.1">
+            <info compressed="false">https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/piers/zips/addons.xml</info>
+            <checksum>https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/piers/zips/addons.xml.md5</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/realcopacetic/realcopacetic.github.io/master/piers/zips/</datadir>
         </dir>
     </extension>
     <extension point="xbmc.addon.metadata">

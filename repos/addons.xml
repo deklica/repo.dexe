@@ -909,10 +909,10 @@ Various other small tweaks and refinements throughout.</news>
 </addon>
 
 
-<addon id="skin.nimbus" version="0.2.14" name="Nimbus Plus" provider-name="adamsbuilds, Ivar Brandt">
+<addon id="skin.nimbus" version="0.2.16" name="Nimbus Plus" provider-name="adamsbuilds, Ivar Brandt">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
-		<import addon="script.nimbus.helper" version="0.1.04"/>
+		<import addon="script.nimbus.helper" version="0.1.06"/>
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
@@ -941,7 +941,7 @@ Various other small tweaks and refinements throughout.</news>
 </addon>
 
 
-<addon id="script.nimbus.helper" name="Nimbus Plus Helper" version="0.1.04" provider-name="Ivar Brandt, adamsbuilds">
+<addon id="script.nimbus.helper" name="Nimbus Plus Helper" version="0.1.06" provider-name="Ivar Brandt, adamsbuilds">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.requests" version="2.19.1"/>
@@ -2198,7 +2198,7 @@ Various other small tweaks and refinements throughout.</news>
 	</extension>
 </addon>
 
-<addon id="repository.dobbelina" name="Dobbelina Repository" version="1.0.4" provider-name="dobbelina">
+<addon id="repository.dobbelina" name="Dobbelina Repository" version="1.0.5" provider-name="dobbelina">
 	<extension point="xbmc.addon.repository" name="Dobbelina Repository">
 		<dir>
 			<info compressed="false">https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml</info>
@@ -2864,7 +2864,7 @@ Various other small tweaks and refinements throughout.</news>
 	</extension>
 </addon>
 
-<addon id="repository.lekma" name="lekma's addon repository" version="4.0.1" provider-name="lekma">
+<addon id="repository.lekma" name="lekma's addon repository" version="5.0.0" provider-name="lekma">
 	<extension point="xbmc.addon.repository" name="lekma's addon repository">
 		<dir>
 			<info compressed="false">https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml</info>
@@ -4207,7 +4207,7 @@ Various other small tweaks and refinements throughout.</news>
 	</extension>
 </addon>
 
-<addon id="repository.umbrella" name="Umbrella Repository" version="2.2.4" provider-name="Umbrella">
+<addon id="repository.umbrella" name="Umbrella Repository" version="2.2.7" provider-name="Umbrella">
 	<extension point="xbmc.addon.repository" name="Umbrella Repository">
 		<dir>
 			<info compressed="false">https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml</info>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <addon id="repository.lekma"
        name="lekma's addon repository"
-       version="4.0.1"
+       version="5.0.0"
        provider-name="lekma">
 
     <extension point="xbmc.addon.repository"
@@ -20,6 +20,11 @@
             <info>https://raw.githubusercontent.com/lekma/repository.lekma/master/nexus/nexus.xml</info>
             <checksum>https://raw.githubusercontent.com/lekma/repository.lekma/master/nexus/nexus.xml.sha256</checksum>
             <datadir zip="true">https://raw.githubusercontent.com/lekma/repository.lekma/master/nexus</datadir>
+        </dir>
+        <dir minversion="21.0.0">
+            <info>https://raw.githubusercontent.com/lekma/repository.lekma/master/omega/omega.xml</info>
+            <checksum>https://raw.githubusercontent.com/lekma/repository.lekma/master/omega/omega.xml.sha256</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/lekma/repository.lekma/master/omega</datadir>
         </dir>
     </extension>
 

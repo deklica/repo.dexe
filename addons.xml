@@ -371,7 +371,7 @@ plugin.video.BauBauVavoo - Broken
 </addon>
 
 
-<addon id="plugin.video.elementum" name="Elementum" version="0.1.119" provider-name="elgatito">
+<addon id="plugin.video.elementum" name="Elementum" version="0.1.124" provider-name="elgatito">
     <requires>
         <import addon="xbmc.addon" version="16.0.0" />
         <import addon="repository.elementumorg" optional="true" />
@@ -487,7 +487,7 @@ plugin.video.BauBauVavoo - Broken
 </addon>
 
 
-<addon id="plugin.video.gratisred" name="[COLOR red]Gratis Red[/COLOR]" version="2.2.2" provider-name="[COLOR red]The Red Wizard[/COLOR]">
+<addon id="plugin.video.gratisred" name="[COLOR red]Gratis Red[/COLOR]" version="2.2.6" provider-name="[COLOR red]The Red Wizard[/COLOR]">
     <requires>
         <import addon="script.gratisred.artwork" version="1.0.7"/>
         <import addon="script.module.kodi-six"/>
@@ -775,7 +775,7 @@ plugin.video.BauBauVavoo - Broken
 </addon>
 
 
-<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.4.1" provider-name="[COLOR red]The Red Wizard[/COLOR]">
+<addon id="plugin.video.redlight" name="[COLOR red]Red Light[/COLOR]" version="3.4.7" provider-name="[COLOR red]The Red Wizard[/COLOR]">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
         <import addon="script.module.pil" version="1.1.7"/>
@@ -790,8 +790,8 @@ plugin.video.BauBauVavoo - Broken
         <reuselanguageinvoker>true</reuselanguageinvoker>
         <summary lang="en">[COLOR red]The Red Light[/COLOR]</summary>
         <description lang="en">* AllDebrid, Offcloud, Premiumize, Real Debrid and TorBox
-* AIOStreams
-* EasyNews, NZB Indexers and Local Folders
+* AIOStreams, Orion and Nebula
+* EasyNews, Local Folders and NZB Indexers
 * MDBList, PunchPlay, Simkl, TMDb Lists, Trakt and WeTrakr</description>
         <disclaimer lang="en">The author of this add-on does not host any content and has no affiliation with the content providers</disclaimer>
         <language>en</language>
@@ -965,7 +965,7 @@ plugin.video.BauBauVavoo - Broken
 </addon>
 
 
-<addon id="plugin.video.vidcore" name="Vidcore" version="1.1.35" provider-name="Enigma">
+<addon id="plugin.video.vidcore" name="Vidcore" version="1.1.37" provider-name="Enigma">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="inputstream.adaptive" version="1.0.0" optional="true" />
@@ -2485,7 +2485,7 @@ In order to get the API Key:
 </addon>
 
 
-<addon id="script.elementum.burst" name="Elementum [COLOR FFFF6B00]Burst[/COLOR]" version="0.0.103" provider-name="elgatito">
+<addon id="script.elementum.burst" name="Elementum [COLOR FFFF6B00]Burst[/COLOR]" version="0.0.104" provider-name="elgatito">
     <requires>
         <import addon="xbmc.python" version="3.0.0" />
         <import addon="plugin.video.elementum" optional="true"/>
@@ -2868,7 +2868,7 @@ In order to get the API Key:
 </addon>
 
 
-<addon id="script.module.cocoscrapers" name="CocoScrapers Module" version="1.0.45" provider-name="CocoJoe">
+<addon id="script.module.cocoscrapers" name="CocoScrapers Module" version="1.0.46" provider-name="CocoJoe">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.requests" />
@@ -2898,7 +2898,7 @@ In order to get the API Key:
 </addon>
 
 
-<addon id="script.module.gearsscrapers" version="1.7.6" name="Gears Scrapers" provider-name="gearsscrapers">
+<addon id="script.module.gearsscrapers" version="1.7.7" name="Gears Scrapers" provider-name="gearsscrapers">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.requests" />
@@ -3492,7 +3492,7 @@ additional strptime modifications to fix scheduler behavior
 </addon>
 
 
-<addon id="service.lt2http" name="lt2http" version="0.0.17" provider-name="ElementumOrg">
+<addon id="service.lt2http" name="lt2http" version="0.0.19" provider-name="ElementumOrg">
     <requires>
         <import addon="xbmc.addon" version="16.0.0" />
         <import addon="repository.elementumorg" optional="true" />
