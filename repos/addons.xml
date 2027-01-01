@@ -58,6 +58,9 @@ repository.elementumorg
  
 [ Add-ons / Dependencies ]
  
+ plugin.program.autocompletion
+  script.module.autocompletion
+ 
  resource.uisounds.kodi-12
  resource.uisounds.kodi-24
  
@@ -65,8 +68,6 @@ repository.elementumorg
  script.toolbox
  
  [ external / not listed in this addons.xml ]
-  plugin.program.autocompletion
-   script.module.autocompletion
   script.wikipedia
 
 [ Third party repositories, alphabetical ]
@@ -807,10 +808,10 @@ repository.zeus768
 </addon>
 
 
-<addon id="skin.fentastic" version="100.0.37+mod" name="FENtastic Plus (mod)" provider-name="Ivar Brandt, Zaxxon709">
+<addon id="skin.fentastic" version="100.0.37b+mod" name="FENtastic Plus" provider-name="Ivar Brandt, Zaxxon709">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
-		<import addon="script.fentastic.helper" version="100.6.31" />
+		<import addon="script.fentastic.helper" version="100.6.31b" />
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
@@ -830,20 +831,18 @@ repository.zeus768
 		<assets>
 			<icon>icon.png</icon>
 			<fanart>fanart.jpg</fanart>
-			<screenshot>customizable_widgets.jpg</screenshot>
-			<screenshot>infopanel.jpg</screenshot>
-			<screenshot>viewtypes1.jpg</screenshot>
+			<screenshot>fentastic_plus.png</screenshot>
+			<screenshot>fentastic_hybrid.png</screenshot>
+			<screenshot>classic_fentastic.png</screenshot>
+			<screenshot>estuary_mod.png</screenshot>
+			<screenshot>confluence_mod.png</screenshot>
 		</assets>
-		<summary lang="en_GB">FENtastic Plus skin by Ivar Brandt, Zaxxon709 (Estuary MOD). Based on FENtastic v1.0.25. Fixes &amp; improvements by dEXE.</summary>
-		<summary lang="en_NZ">FENtastic Plus skin by Ivar Brandt, Zaxxon709 (Estuary MOD). Based on FENtastic v1.0.25. Fixes &amp; improvements by dEXE.</summary>
-		<summary lang="en_US">FENtastic Plus skin by Ivar Brandt, Zaxxon709 (Estuary MOD). Based on FENtastic v1.0.25. Fixes &amp; improvements by dEXE.</summary>
+		<summary lang="en_GB">FENtastic Plus skin by Ivar Brandt, Zaxxon709 (Estuary MOD). Based on FENtastic v1.0.25</summary>
+		<summary lang="en_NZ">FENtastic Plus skin by Ivar Brandt, Zaxxon709 (Estuary MOD). Based on FENtastic v1.0.25</summary>
+		<summary lang="en_US">FENtastic Plus skin by Ivar Brandt, Zaxxon709 (Estuary MOD). Based on FENtastic v1.0.25</summary>
 		<description lang="en_GB">FENtastic Plus is a modified version of the default Estuary skin for Kodi. It is intended for use with Fen Light, Red Light, The Gears, Umbrella, POV, TMDbH.[CR][CR]See [B]CHANGELOG[/B] located in Skin settings » Extra info for latest changes.</description>
 		<description lang="en_NZ">FENtastic Plus is a modified version of the default Estuary skin for Kodi. It is intended for use with Fen Light, Red Light, The Gears, Umbrella, POV, TMDbH.[CR][CR]See [B]CHANGELOG[/B] located in Skin settings » Extra info for latest changes.</description>
 		<description lang="en_US">FENtastic Plus is a modified version of the default Estuary skin for Kodi. It is intended for use with Fen Light, Red Light, The Gears, Umbrella, POV, TMDbH.[CR][CR]See [B]CHANGELOG[/B] located in Skin settings » Extra info for latest changes.</description>
-		<news>[B]Fixes &amp; Improvements by dEXE[/B]
-Reworked and restyled several dialogs and overlays across the skin - including the context menu, power/tools menus, video OSD, top bar, and video info screen.
-Introduced a brand-new focused list-item style with nine appearance options throughout the List and WideList views (Skin Settings/Options).
-Various other small tweaks and refinements throughout.</news>
 	</extension>
 </addon>
 
@@ -885,7 +884,7 @@ Various other small tweaks and refinements throughout.</news>
 </addon>
 
 
-<addon id="script.fentastic.helper" name="FENtastic Plus Helper" version="100.6.31" provider-name="Tikipeter, Ivar Brandt, Zaxxon709">
+<addon id="script.fentastic.helper" name="FENtastic Plus Helper" version="100.6.31b" provider-name="Tikipeter, Ivar Brandt, Zaxxon709">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0"/>
 		<import addon="script.module.requests" version="2.19.1"/>
@@ -1196,8 +1195,53 @@ Various other small tweaks and refinements throughout.</news>
 </addon>
 
 
-
 <!--  Add-ons  =================================== -->
+
+<addon id="plugin.program.autocompletion" name="AutoCompletion for virtual keyboard" version="2026.12.31" provider-name="Philipp Temminghoff (phil65), sualfred, xulek, finkleandeinhorn">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0" />
+        <import addon="script.module.autocompletion" version="2026.12.31"/>
+    </requires>
+    <extension point="xbmc.python.script" library="default.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.python.pluginsource" library="plugin.py" />
+
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">AutoCompletion for the virtual keyboard (needs skin support)</summary>
+        <description lang="en_GB">AutoCompletion for the virtual keyboard (needs skin support)</description>
+        <summary lang="es_ES">Autocompletar para el teclado virtual (necesita soporte de skin)</summary>
+        <description lang="es_ES">Autocompletar para el teclado virtual (necesita soporte de skin)</description>
+        <platform>all</platform>
+        <license>GPL-2.0-or-later</license>
+        <source>https://github.com/finkleandeinhorn/plugin.program.autocompletion</source>
+        <assets>
+            <icon>icon.png</icon>
+            <screenshot>screenshot-01.jpg</screenshot>
+            <screenshot>screenshot-02.jpg</screenshot>
+            <screenshot>screenshot-03.jpg</screenshot>
+        </assets>
+    </extension>
+</addon>
+
+
+<addon id="script.module.autocompletion" name="AutoCompletion library" version="2026.12.31" provider-name="Philipp Temminghoff (phil65), bbaronSVK, finkleandeinhorn, berkhornet, Michaz">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0" />
+        <import addon="script.module.requests" version="2.9.1"/>
+    </requires>
+    <extension point="xbmc.python.module" library="lib" />
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en_GB">Module providing some AutoCompletion functions</summary>
+        <description lang="en_GB">Module providing some AutoCompletion functions</description>
+        <platform>all</platform>
+        <license>GPL-2.0-or-later</license>
+        <source>https://github.com/finkleandeinhorn/script.module.autocompletion</source>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>
 
 
 <addon id="resource.uisounds.kodi-12" version="1.0.1" name="Kodi UI Sounds -12dB" provider-name="Team Kodi">
@@ -1522,7 +1566,7 @@ Various other small tweaks and refinements throughout.</news>
 	</extension>
 </addon>
 
-<addon id="repository.aliunde" name="Aliunde Repository" version="1.9.5" provider-name="Aliunde">
+<addon id="repository.aliunde" name="Aliunde Repository" version="1.9.6" provider-name="Aliunde">
 	<extension point="xbmc.addon.repository" name="Aliunde Repository">
 		<dir>
 			<info compressed="false">https://raw.githubusercontent.com/deklica/repo.dexe/master/repos/addons.xml</info>

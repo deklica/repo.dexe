@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="skin.fentastic" version="100.0.37+mod" name="FENtastic Plus" provider-name="Ivar Brandt, Zaxxon709">
+<addon id="skin.fentastic" version="100.0.37b+mod" name="FENtastic Plus" provider-name="Ivar Brandt, Zaxxon709">
 	<requires>
 		<import addon="xbmc.gui" version="5.17.0" />
-		<import addon="script.fentastic.helper" version="100.6.31" />
+		<import addon="script.fentastic.helper" version="100.6.31b" />
 	</requires>
 	<extension point="xbmc.gui.skin" debugging="false">
 		<res width="1920" height="1440" aspect="4:3" default="false" folder="xml" />
@@ -22,9 +22,11 @@
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
-			<screenshot>resources/images/customizable_widgets.jpg</screenshot>
-			<screenshot>resources/images/infopanel.jpg</screenshot>
-			<screenshot>resources/images/viewtypes1.jpg</screenshot>
+			<screenshot>resources/screenshots/fentastic_plus.png</screenshot>
+			<screenshot>resources/screenshots/fentastic_hybrid.png</screenshot>
+			<screenshot>resources/screenshots/classic_fentastic.png</screenshot>
+			<screenshot>resources/screenshots/estuary_mod.png</screenshot>
+			<screenshot>resources/screenshots/confluence_mod.png</screenshot>
 		</assets>
 		<summary lang="en_GB">FENtastic Plus skin by Ivar Brandt, Zaxxon709 (Estuary MOD). Based on FENtastic v1.0.25</summary>
 		<summary lang="en_NZ">FENtastic Plus skin by Ivar Brandt, Zaxxon709 (Estuary MOD). Based on FENtastic v1.0.25</summary>
